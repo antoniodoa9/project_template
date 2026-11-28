@@ -4,3 +4,28 @@
 \renewcommand{\thefigure}{S\arabic{figure}}
 \setcounter{table}{0}
 \renewcommand{\thetable}{S\arabic{table}}
+
+% Ampliaciones A6, A8 y A9 (Nico). Lo de Aitana (Figura 3, A1, A3, A4, A5, A7 y A10) va antes de este bloque, en el orden en que se cita
+
+\begin{table}[h!]
+	\renewcommand{\arraystretch}{1.25}
+	\caption{Subred de las semillas y sus vecinos directos y AUC del RWR al esconder las semillas, con cada umbral de STRING (ampliación A6). Fuente: \texttt{results/ampliaciones/A6\_rwr\_roc/A6\_resumen\_umbral.tsv} y \texttt{A6\_auc.tsv}.}
+	\label{tab:a6}
+	\begin{tabular}{rccccc}
+		\hline
+		Umbral & Genes & Interacciones & Semillas en la subred & AUC \textit{leave-one-out} & AUC \textit{5-fold} \tabularnewline
+		\hline
+		500 & 2478 & 86\,759 & 41 & 0,770 & 0,773 \tabularnewline
+		700 & 1193 & 19\,875 & 39 & 0,686 & 0,708 \tabularnewline
+		900 & 640 & 4744 & 36 & 0,560 & 0,585 \tabularnewline
+		\hline
+	\end{tabular}
+\end{table}
+
+\begin{figure}[h!]
+	\centering
+	\includegraphics[page=4,width=0.6\textwidth]{../results/ampliaciones/A6_rwr_roc/A6_roc.pdf}
+	\caption{AUC del RWR con semillas al azar, con el umbral 700 de STRING (ampliación A6). Histograma del AUC medio \textit{leave-one-out} de 100 conjuntos de genes que no son de HPO, del mismo tamaño que las semillas y con la misma distribución de grado; la línea roja marca el AUC de las semillas. El título da el AUC de las semillas y el $p$ empírico. Fuente: \texttt{results/ampliaciones/A6\_rwr\_roc/A6\_roc.pdf}, página 4.}
+	\label{fig:a6azar}
+\end{figure}
+
