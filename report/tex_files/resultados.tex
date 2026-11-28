@@ -336,30 +336,6 @@ Para comprobar si el random walk con reinicio (RWR) recupera los genes de la enf
 Para comprobar si una representación de cada gen como vector sirve para predecir interacciones y genes de la enfermedad, se calculó el embedding de la subred del umbral 700 de la A6 y se comparó con una referencia en tres pruebas (Tabla~\ref{tab:a8}). El coseno entre los vectores recuperó las interacciones escondidas con un AUC de 0,967, parecido al del índice de Jaccard (0,973), y los grupos de k-means coincidieron con los 12 módulos de Louvain con una NMI de 0,725. Al esconder las semillas, en cambio, el AUC fue de 0,556, por debajo del RWR de la A6 (0,686) y de ordenar los genes solo por su grado (0,622). Ocho de los 20 primeros candidatos estaban también entre los de la A6 con el umbral 700 (archivo \texttt{A8\_candidatos.tsv}). La proyección de los vectores está en la Figura~\ref{fig:a8pca}.
 
 \subsection{Ampliación A9: fármacos de ChEMBL}
-De ChEMBL (versión ChEMBL\_37) se obtuvieron 6939 mecanismos de acción con fase 1 o superior y 5868 dianas humanas de una sola proteína (Tabla~\ref{tab:a9}; archivo \texttt{A9\_resumen.tsv} de \texttt{results/ampliaciones/A9\_chembl/}). En la subred del umbral 700, 163 de los 1193 genes (13,7 \%) tenían al menos un fármaco. Tenían fármaco 7 de las 39 semillas (\textit{ELN}, \textit{ENG}, \textit{HLA-DRB1}, \textit{NOTCH1}, \textit{TGFB2}, \textit{TGFB3} y \textit{TGFBR1}), 4 de los 20 candidatos de la A6 (\textit{ACVR2A}, \textit{FN1}, \textit{RIPK1} y \textit{TGFB1}) y 4 de los 20 de la A8 (\textit{CCN2}, \textit{FN1}, \textit{MMP2} y \textit{TGFB1}). Ninguno de los tres conjuntos superó a los conjuntos al azar con la misma distribución de grado ($p$ empírico de 0,393, 0,25 y 0,431; Figura~\ref{fig:a9}).
-
 \begin{sloppypar}
-Entre los fármacos de los candidatos (archivo \texttt{A9\_farmacos.tsv}) estaban los anticuerpos fresolimumab (CHEMBL1743022), metelimumab (CHEMBL2108431) y LY-2382770 (CHEMBL2109585), dirigidos contra TGF-$\beta$1; pamrevlumab (CHEMBL2109377, fase 3), dirigido contra CCN2; ocriplasmina (CHEMBL2095222, fase 4), que actúa sobre la fibronectina (\textit{FN1}); el inhibidor de RIPK1 GSK2982772 (CHEMBL4071864, fase 2), y dibotermina alfa (CHEMBL2109171, fase 4), agonista de ACVR2A.
+Para saber si los genes del término y los candidatos son diana de fármacos más a menudo que otros genes de la red, se contaron los que tienen algún fármaco de fase 1 o superior en ChEMBL (versión ChEMBL\_37) y se compararon con 1000 conjuntos al azar (Tabla~\ref{tab:a9}). En la subred del umbral 700 tenían fármaco 163 de los 1193 genes (13,7 \%). Tenían fármaco 7 de las 39 semillas, 4 de los 20 candidatos de la A6 y 4 de los 20 de la A8, y ninguno de los tres conjuntos superó a los conjuntos al azar ($p$ empírico entre 0,25 y 0,431; Figura~\ref{fig:a9}). Entre los fármacos de los candidatos estaban tres anticuerpos contra TGF-$\beta$1 (fresolimumab, metelimumab y LY-2382770), pamrevlumab contra CCN2 (fase 3) y dibotermina alfa, agonista de ACVR2A (fase 4) (archivo \texttt{A9\_farmacos.tsv}).
 \end{sloppypar}
-
-\begin{table}[h!]
-	\renewcommand{\arraystretch}{1.25}
-	\caption{Genes con algún fármaco de fase 1 o superior en ChEMBL en cada conjunto, comparados con 1000 conjuntos de genes al azar de la subred del umbral 700 con la misma distribución de grado. Fuente: \texttt{results/ampliaciones/A9\_chembl/A9\_resumen.tsv}.}
-	\label{tab:a9}
-	\begin{tabular}{lcccc}
-		\hline
-		Conjunto & Genes & Con fármaco & Al azar (media / máximo) & $p$ empírico \tabularnewline
-		\hline
-		Semillas & 39 & 7 & 6,06 / 13 & 0,393 \tabularnewline
-		Candidatos de la A6 & 20 & 4 & 2,59 / 8 & 0,25 \tabularnewline
-		Candidatos de la A8 & 20 & 4 & 3,35 / 10 & 0,431 \tabularnewline
-		\hline
-	\end{tabular}
-\end{table}
-
-\begin{figure}[h!]
-	\centering
-	\includegraphics[width=0.95\textwidth]{../results/ampliaciones/A9_chembl/A9_azar.pdf}
-	\caption{Número de genes con fármaco en los 1000 conjuntos al azar de cada conjunto (semillas, candidatos de la A6 y candidatos de la A8); en rojo, el valor real. Fuente: \texttt{results/ampliaciones/A9\_chembl/A9\_azar.pdf}.}
-	\label{fig:a9}
-\end{figure}

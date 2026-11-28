@@ -52,3 +52,24 @@
 	\label{fig:a8pca}
 \end{figure}
 
+\begin{table}[h!]
+	\renewcommand{\arraystretch}{1.25}
+	\caption{Genes con algún fármaco de fase 1 o superior en ChEMBL en cada conjunto, comparados con 1000 conjuntos de genes al azar de la subred del umbral 700 con la misma distribución de grado (ampliación A9). Fuente: \texttt{results/ampliaciones/A9\_chembl/A9\_resumen.tsv}.}
+	\label{tab:a9}
+	\begin{tabular}{lcccc}
+		\hline
+		Conjunto & Genes & Con fármaco & Al azar (media / máximo) & $p$ empírico \tabularnewline
+		\hline
+		Semillas & 39 & 7 & 6,06 / 13 & 0,393 \tabularnewline
+		Candidatos de la A6 & 20 & 4 & 2,59 / 8 & 0,25 \tabularnewline
+		Candidatos de la A8 & 20 & 4 & 3,35 / 10 & 0,431 \tabularnewline
+		\hline
+	\end{tabular}
+\end{table}
+
+\begin{figure}[h!]
+	\centering
+	\includegraphics[width=0.95\textwidth]{../results/ampliaciones/A9_chembl/A9_azar.pdf}
+	\caption{Genes con fármaco en los conjuntos al azar, para las semillas, los candidatos de la A6 y los candidatos de la A8 (ampliación A9). Cada panel es un conjunto: el histograma muestra cuántos de los 1000 conjuntos al azar tuvieron cada número de genes con fármaco de fase 1 o superior en ChEMBL, y la línea roja marca el valor real; el título da el valor real y el $p$ empírico. Los conjuntos al azar se tomaron de los genes de la subred del umbral 700 que no son de HPO, con el mismo tamaño y la misma distribución de grado por deciles. Fuente: \texttt{results/ampliaciones/A9\_chembl/A9\_azar.pdf}.}
+	\label{fig:a9}
+\end{figure}
