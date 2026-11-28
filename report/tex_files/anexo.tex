@@ -29,3 +29,26 @@
 	\label{fig:a6azar}
 \end{figure}
 
+\begin{table}[h!]
+	\renewcommand{\arraystretch}{1.25}
+	\caption{Pruebas del embedding de la subred del umbral 700, cada una con su referencia (ampliación A8). AUC: área bajo la curva ROC; NMI: información mutua normalizada. Fuente: \texttt{results/ampliaciones/A8\_embedding/A8\_resumen.tsv}.}
+	\label{tab:a8}
+	\begin{tabular}{lll}
+		\hline
+		Prueba & Embedding & Referencia \tabularnewline
+		\hline
+		Interacciones escondidas (1987) & AUC 0,967 & Jaccard: 0,973 \tabularnewline
+		Semillas escondidas, media de las semillas & AUC 0,556 & RWR de la A6: 0,686 \tabularnewline
+		Semillas escondidas, semilla más parecida & AUC 0,476 & Solo el grado: 0,622 \tabularnewline
+		k-means frente a Louvain (12 módulos) & NMI 0,725 & Módulos barajados: 0,023 \tabularnewline
+		\hline
+	\end{tabular}
+\end{table}
+
+\begin{figure}[h!]
+	\centering
+	\includegraphics[width=0.6\textwidth]{../results/ampliaciones/A8_embedding/A8_pca.pdf}
+	\caption{Embedding de los genes de la subred del umbral 700, proyectado en dos dimensiones con un análisis de componentes principales (ampliación A8). Cada punto es un gen; en gris, los vecinos que no son de HPO, y en rojo y con su nombre, las semillas. Los ejes son las dos primeras componentes de los vectores de 128 dimensiones; las distancias del análisis se calcularon con los vectores completos, no con esta proyección. Fuente: \texttt{results/ampliaciones/A8\_embedding/A8\_pca.pdf}.}
+	\label{fig:a8pca}
+\end{figure}
+

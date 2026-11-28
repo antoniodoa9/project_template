@@ -333,32 +333,7 @@ Para comprobar si el random walk con reinicio (RWR) recupera los genes de la enf
 \end{figure}
 
 \subsection{Ampliación A8: embedding de la subred}
-El embedding se calculó sobre la subred del umbral 700 de la A6 (1193 genes, 19\,875 interacciones y 39 semillas) (Tabla~\ref{tab:a8}; archivo \texttt{A8\_resumen.tsv} de \texttt{results/ampliaciones/A8\_embedding/}). Al esconder el 10 \% de las interacciones (1987), el coseno entre los vectores separó esas parejas de las parejas sin interacción con un AUC de 0,967, y el índice de Jaccard, con 0,973. Al esconder las semillas de una en una, el AUC fue de 0,556 puntuando por el parecido con la media de las semillas y de 0,476 puntuando por la semilla más parecida, frente a 0,686 del RWR de la A6 con el mismo umbral y 0,622 ordenando los genes solo por su grado (archivo \texttt{A8\_validacion.tsv}). Louvain dio 12 módulos en la subred, y los 12 grupos de k-means sobre los vectores coincidieron con ellos con una NMI de 0,725, frente a 0,023 de media con los módulos barajados.
-
-Los diez primeros candidatos fueron \textit{COL6A1}, \textit{CCN2}, \textit{FBLN1}, \textit{TGFB1}, \textit{COL1A1}, \textit{COL1A2}, \textit{LUM}, \textit{FBLN5}, \textit{POSTN} y \textit{DCN}, y 8 de los 20 estaban también entre los candidatos de la A6 con 700 (archivo \texttt{A8\_candidatos.tsv}). La Figura~\ref{fig:a8pca} muestra los vectores proyectados con PCA.
-
-\begin{table}[h!]
-	\renewcommand{\arraystretch}{1.25}
-	\caption{Pruebas del embedding de la subred del umbral 700 y sus referencias. Fuente: \texttt{results/ampliaciones/A8\_embedding/A8\_resumen.tsv}.}
-	\label{tab:a8}
-	\begin{tabular}{lll}
-		\hline
-		Prueba & Embedding & Referencia \tabularnewline
-		\hline
-		Interacciones escondidas (1987) & AUC 0,967 & Jaccard: 0,973 \tabularnewline
-		Semillas escondidas, media de las semillas & AUC 0,556 & RWR de la A6: 0,686 \tabularnewline
-		Semillas escondidas, semilla más parecida & AUC 0,476 & Solo el grado: 0,622 \tabularnewline
-		k-means frente a Louvain (12 módulos) & NMI 0,725 & Módulos barajados: 0,023 \tabularnewline
-		\hline
-	\end{tabular}
-\end{table}
-
-\begin{figure}[h!]
-	\centering
-	\includegraphics[width=0.6\textwidth]{../results/ampliaciones/A8_embedding/A8_pca.pdf}
-	\caption{Vectores de los genes de la subred del umbral 700 proyectados con PCA, con las semillas en rojo. La proyección solo sirve para visualizar: las distancias se calcularon con los vectores completos. Fuente: \texttt{results/ampliaciones/A8\_embedding/A8\_pca.pdf}.}
-	\label{fig:a8pca}
-\end{figure}
+Para comprobar si una representación de cada gen como vector sirve para predecir interacciones y genes de la enfermedad, se calculó el embedding de la subred del umbral 700 de la A6 y se comparó con una referencia en tres pruebas (Tabla~\ref{tab:a8}). El coseno entre los vectores recuperó las interacciones escondidas con un AUC de 0,967, parecido al del índice de Jaccard (0,973), y los grupos de k-means coincidieron con los 12 módulos de Louvain con una NMI de 0,725. Al esconder las semillas, en cambio, el AUC fue de 0,556, por debajo del RWR de la A6 (0,686) y de ordenar los genes solo por su grado (0,622). Ocho de los 20 primeros candidatos estaban también entre los de la A6 con el umbral 700 (archivo \texttt{A8\_candidatos.tsv}). La proyección de los vectores está en la Figura~\ref{fig:a8pca}.
 
 \subsection{Ampliación A9: fármacos de ChEMBL}
 De ChEMBL (versión ChEMBL\_37) se obtuvieron 6939 mecanismos de acción con fase 1 o superior y 5868 dianas humanas de una sola proteína (Tabla~\ref{tab:a9}; archivo \texttt{A9\_resumen.tsv} de \texttt{results/ampliaciones/A9\_chembl/}). En la subred del umbral 700, 163 de los 1193 genes (13,7 \%) tenían al menos un fármaco. Tenían fármaco 7 de las 39 semillas (\textit{ELN}, \textit{ENG}, \textit{HLA-DRB1}, \textit{NOTCH1}, \textit{TGFB2}, \textit{TGFB3} y \textit{TGFBR1}), 4 de los 20 candidatos de la A6 (\textit{ACVR2A}, \textit{FN1}, \textit{RIPK1} y \textit{TGFB1}) y 4 de los 20 de la A8 (\textit{CCN2}, \textit{FN1}, \textit{MMP2} y \textit{TGFB1}). Ninguno de los tres conjuntos superó a los conjuntos al azar con la misma distribución de grado ($p$ empírico de 0,393, 0,25 y 0,431; Figura~\ref{fig:a9}).
