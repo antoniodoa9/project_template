@@ -108,11 +108,20 @@ write.table(tabla_umbral, file.path(opt$salida, "A4_umbral_algoritmo.tsv"),
 # Una página por algoritmo, con la misma disposición de nodos para poder compararlas que luego no me entero
 set.seed(123)
 disposicion <- layout_with_fr(g)
-pdf(file.path(opt$salida, "A4_clusterings.pdf"))
+# Cada página lleva solo el nombre del algoritmo, para saber cuál es; el número de clusters y la Q van en la leyenda.
+# Colores de Okabe-Ito (categorical_pal; si hay más clusters que colores, se interpolan), aristas entre clusters
+# en negro y discontinuas, como en 04_clustering.R, y letra de 12 puntos
+pdf(file.path(opt$salida, "A4_clusterings.pdf"), pointsize = 12)
 for (m in names(resultados)) {
-  plot(resultados[[m]], g, layout = disposicion, vertex.size = 5, vertex.label.cex = 0.6,
-       main = paste0(m, ": ", length(resultados[[m]]), " clusters, Q = ",
-                     round(modularity(g, membership(resultados[[m]])), 3)))
+  n_cl <- length(resultados[[m]])
+  colores <- if (n_cl <= 8) categorical_pal(n_cl) else colorRampPalette(categorical_pal(8))(n_cl)
+  entre <- crossing(resultados[[m]], g)
+  plot(resultados[[m]], g, layout = disposicion, vertex.size = 5, vertex.label.cex = 0.75, vertex.label.dist = 0.9,
+       vertex.label.color = "black", vertex.label.family = "sans",
+       col = colores[membership(resultados[[m]])], mark.col = adjustcolor(colores, 0.25), mark.border = NA,
+       edge.color = ifelse(entre, "black", "grey60"), edge.lty = ifelse(entre, 2, 1), main = m)
+  legend("bottomleft", bty = "n",
+         legend = paste0(n_cl, " clusters, Q = ", round(modularity(g, membership(resultados[[m]])), 3)))
 }
 invisible(dev.off())
 

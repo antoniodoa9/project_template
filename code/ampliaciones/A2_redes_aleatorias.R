@@ -87,19 +87,27 @@ write.table(resumen, file.path(opt$salida, "A2_resumen.tsv"),
             sep = "\t", quote = FALSE, row.names = FALSE)
 
 # Figura: un histograma por propiedad y modelo, con el valor real en rojo,
-# como el de la modularidad en Topología II
-pdf(file.path(opt$salida, "A2_redes_aleatorias.pdf"), width = 10, height = 5)
+# como el de la modularidad en Topología II. Cada panel lleva un título corto (propiedad y modelo)
+# para distinguirlo, y el valor real va en la leyenda; el título de la figura va en el pie del informe.
+# Colores de Okabe-Ito (celeste y bermellón, se distinguen también con daltonismo) y letra de 12 puntos
+nombres <- c(modularidad = "Modularidad", transitividad = "Transitividad", distancia = "Distancia media",
+             asortatividad = "Asortatividad")
+pdf(file.path(opt$salida, "A2_redes_aleatorias.pdf"), width = 10, height = 5, pointsize = 12)
 par(mfrow = c(1, 2))
 for (p in names(real)) {
   for (modelo in unique(nulos$modelo)) {
     x <- nulos[nulos$modelo == modelo, p]
     x <- x[is.finite(x)]
-    # eje hasta un valor redondo más allá del real, para que la línea roja quede dentro y se pueda leer
-    hist(x, breaks = 30, col = "grey", border = "white",
-         xlim = range(pretty(c(x, real[p]))),
-         main = paste0(p, " (", modelo, ")\nred real: ", round(real[p], 3)),
-         xlab = paste(p, "en", length(x), "redes aleatorias"), ylab = "Redes aleatorias")
-    abline(v = real[p], col = "red", lwd = 2)
+    # eje hasta un valor redondo más allá del real, para que la línea roja quede dentro y se pueda leer, y sitio
+    # arriba para la leyenda: la línea roja llega solo un poco por encima de la barra más alta y no cruza el texto
+    h <- hist(x, breaks = 30, plot = FALSE)
+    hist(x, breaks = 30, col = "#56B4E9", border = "white",
+         xlim = range(pretty(c(x, real[p]))), ylim = c(0, 1.25 * max(h$counts)),
+         main = paste0(nombres[p], " (", modelo, ")"),
+         xlab = paste(nombres[p], "en", length(x), "redes aleatorias"), ylab = "Redes aleatorias")
+    box(bty = "l")
+    segments(real[p], 0, real[p], 1.05 * max(h$counts), col = "#D55E00", lwd = 2)
+    legend("topleft", bty = "n", lwd = 2, col = "#D55E00", legend = paste("Red real:", round(real[p], 3)))
   }
 }
 invisible(dev.off())

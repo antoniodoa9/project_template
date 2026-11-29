@@ -74,12 +74,12 @@ write.table(resumen, file.path(opt$salida, "A5_resumen.tsv"),
             sep = "\t", quote = FALSE, row.names = FALSE)
 
 # Figuras de enrichplot. Con enrichplot hace falta print()
+# Sin título dentro (va en el pie de figura del informe) y con letra de 12 puntos, como las demás figuras
 pdf(file.path(opt$salida, "A5_enriquecimiento.pdf"), width = 10, height = 8)
 # Un dotplot por ontología, con los términos ya simplificados
 for (ont in ontologias) {
   if (nrow(as.data.frame(enrich_simple[[ont]])) > 0) {
-    print(dotplot(enrich_simple[[ont]], showCategory = 10,
-                  title = paste0("Enriquecimiento GO (", ont, ") simplificado, lista completa")))
+    print(dotplot(enrich_simple[[ont]], showCategory = 10, font.size = 12))
   }
 }
 # cnetplot: qué genes tiene cada uno de los 5 primeros términos BP

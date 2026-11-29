@@ -160,39 +160,39 @@ conectividad_genes <- vertex_connectivity(mayor_comp)
 conectividad_aristas <- edge_connectivity(mayor_comp)
 
 # ===== 3. Figuras =====
-pdf(file.path(opt$salida, "A3_ataque_hubs.pdf"), width = 7, height = 6)
+# Sin título dentro (va en el pie de figura del informe), colores de Okabe-Ito (se distinguen también con
+# daltonismo; grado = bermellón y intermediación = azul en las dos figuras) y letra de 12 puntos
+pdf(file.path(opt$salida, "A3_ataque_hubs.pdf"), width = 7, height = 6, pointsize = 12)
 # Curva de robustez: componente mayor (relativa a la inicial) según la
 # fracción de genes quitados; banda gris = 95 % de los órdenes al azar
 x <- curvas$fraccion_quitada
 plot(x, curvas$mayor_ataque_grado / mayor_inicial, type = "n", ylim = c(0, 1),
      xlab = "Fracción de genes quitados",
-     ylab = "Componente mayor (fracción de la inicial)",
-     main = "Ataque dirigido frente a fallo al azar")
+     ylab = "Componente mayor (fracción de la inicial)")
 polygon(c(x, rev(x)),
         c(curvas$mayor_azar_p2.5, rev(curvas$mayor_azar_p97.5)) / mayor_inicial,
         col = "grey85", border = NA)
 lines(x, curvas$mayor_azar_media / mayor_inicial, col = "black", lwd = 2)
-lines(x, curvas$mayor_ataque_grado / mayor_inicial, col = "red", lwd = 2, type = "o", pch = 16, cex = 0.6)
-lines(x, curvas$mayor_ataque_intermediacion / mayor_inicial, col = "blue", lwd = 2, type = "o", pch = 17, cex = 0.6)
+lines(x, curvas$mayor_ataque_grado / mayor_inicial, col = "#D55E00", lwd = 2, type = "o", pch = 16, cex = 0.6)
+lines(x, curvas$mayor_ataque_intermediacion / mayor_inicial, col = "#0072B2", lwd = 2, type = "o", pch = 17, cex = 0.6)
 abline(v = k / n, lty = 2)
 legend("topright", bty = "n",
        legend = c("Ataque por grado", "Ataque por intermediación",
                   paste0("Fallo al azar (media de ", opt$repeticiones, ")"),
                   "95 % de los órdenes al azar",
                   paste0(opt$porcentaje, " % de los genes")),
-       col = c("red", "blue", "black", "grey85", "black"),
+       col = c("#D55E00", "#0072B2", "black", "grey85", "black"),
        lwd = c(2, 2, 2, 10, 1), lty = c(1, 1, 1, 1, 2))
 
 # Hubs frente a cuellos de botella: grado frente a intermediación, con los
 # dos cortes del 20 %
-colores <- c("hub y cuello de botella" = "purple", "solo hub" = "red",
-             "solo cuello de botella" = "blue", "ninguno" = "grey50")
+colores <- c("hub y cuello de botella" = "#CC79A7", "solo hub" = "#D55E00",
+             "solo cuello de botella" = "#0072B2", "ninguno" = "grey60")
 plot(genes_tabla$grado, genes_tabla$intermediacion,
      col = colores[genes_tabla$tipo], pch = 16,
      xlab = "Grado", ylab = "Intermediación",
      xlim = c(min(genes_tabla$grado), max(genes_tabla$grado) + 1),   # margen para que no se corten los nombres
-     ylim = c(0, 1.1 * max(genes_tabla$intermediacion)),
-     main = "Hubs y cuellos de botella")
+     ylim = c(0, 1.1 * max(genes_tabla$intermediacion)))
 # Etiquetas de los genes destacados: encima del punto, y debajo si otro gen
 # destacado con el mismo grado está casi en el mismo sitio (para que no se pisen)
 destacados <- genes_tabla[genes_tabla$tipo != "ninguno", ]

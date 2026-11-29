@@ -74,25 +74,26 @@ genes_umbral <- genes_umbral[order(genes_umbral$umbral_maximo, genes_umbral$gen,
 write.table(genes_umbral, file.path(opt$salida, "genes_por_umbral.tsv"),
             sep = "\t", quote = FALSE, row.names = FALSE)
 
-# Figura: cuatro paneles frente al umbral; la línea discontinua marca el 700
-# que usa el análisis mínimo
-pdf(file.path(opt$salida, "barrido_umbrales.pdf"), width = 8, height = 7)
+# Figura: cuatro paneles frente al umbral; la línea discontinua gris marca el 700
+# que usa el análisis mínimo. Cada panel lleva un título corto para distinguirlo; el título
+# de la figura va en el pie del informe. Colores de Okabe-Ito y letra de 12 puntos
+pdf(file.path(opt$salida, "barrido_umbrales.pdf"), width = 8, height = 7, pointsize = 12)
 par(mfrow = c(2, 2), mar = c(5, 4.5, 3, 1))
 plot(barrido$umbral, barrido$genes_conectados, type = "b", pch = 19,
      xlab = "Umbral de STRING", ylab = "Genes con interacción", main = "Genes conectados")
-abline(v = 700, lty = 2, col = "red")
+abline(v = 700, lty = 2, col = "grey40")
 plot(barrido$umbral, barrido$aristas, type = "b", pch = 19,
      xlab = "Umbral de STRING", ylab = "Interacciones", main = "Interacciones")
-abline(v = 700, lty = 2, col = "red")
+abline(v = 700, lty = 2, col = "grey40")
 plot(barrido$umbral, barrido$clusters, type = "b", pch = 19, ylim = c(0, max(barrido$clusters)),
      xlab = "Umbral de STRING", ylab = "Número de clusters", main = "Clusters de Louvain")
-lines(barrido$umbral, barrido$clusters_5_o_mas, type = "b", pch = 17, col = "blue")
+lines(barrido$umbral, barrido$clusters_5_o_mas, type = "b", pch = 17, col = "#0072B2")
 legend("bottomleft", legend = c("Todos", "De 5 genes o más"),
-       pch = c(19, 17), col = c("black", "blue"), bty = "n")
-abline(v = 700, lty = 2, col = "red")
+       pch = c(19, 17), col = c("black", "#0072B2"), bty = "n")
+abline(v = 700, lty = 2, col = "grey40")
 plot(barrido$umbral, barrido$modularidad, type = "b", pch = 19,
      xlab = "Umbral de STRING", ylab = "Modularidad (Q)", main = "Modularidad de Louvain")
-abline(v = 700, lty = 2, col = "red")
+abline(v = 700, lty = 2, col = "grey40")
 invisible(dev.off())
 
 # Resumen para la salida de launch.sh
