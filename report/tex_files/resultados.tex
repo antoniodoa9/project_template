@@ -29,7 +29,7 @@ El algoritmo de Louvain agrupó los 31 genes conectados de la red en seis módul
 \begin{figure}[h!]
 	\centering
 	\includegraphics[width=0.9\textwidth]{../results/minimo/figuras/clusters_louvain.pdf}
-	\caption{Módulos de la red de interacción detectados con Louvain (STRING 12.5, umbral 700). Cada color es un módulo; las aristas negras discontinuas unen genes de módulos distintos y las grises, genes del mismo módulo. Fuente: \texttt{results/minimo/figuras/clusters\_louvain.pdf}.}
+	\caption{Módulos de la red de interacción detectados con Louvain (STRING 12.5, umbral 700). Cada punto es un gen y cada color, un módulo; la zona sombreada agrupa los genes de cada módulo y la leyenda da su tamaño. Las aristas negras discontinuas unen genes de módulos distintos y las grises, genes del mismo módulo. Fuente: \texttt{results/minimo/figuras/clusters\_louvain.pdf}.}
 	\label{fig:louvain}
 \end{figure}
 
@@ -76,7 +76,7 @@ El análisis de sobrerrepresentación de la lista completa, con el fondo de los 
 \begin{figure}[h!]
 	\centering
 	\includegraphics[width=0.9\textwidth]{../results/minimo/figuras/GO_lista_completa_dotplot.pdf}
-	\caption{Diez términos de procesos biológicos de Gene Ontology más significativos en la lista completa de genes. Fuente: \texttt{results/minimo/figuras/GO\_lista\_completa\_dotplot.pdf}.}
+	\caption{Diez términos de procesos biológicos de Gene Ontology más significativos en la lista completa de genes. El eje horizontal es la fracción de los genes de la lista anotados en cada término (\textit{GeneRatio}); el tamaño del punto, el número de genes, y el color, el $p$ ajustado. Fuente: \texttt{results/minimo/figuras/GO\_lista\_completa\_dotplot.pdf}.}
 	\label{fig:go_lista}
 \end{figure}
 
@@ -86,7 +86,7 @@ Solo se enriquecieron los módulos de cinco genes o más, es decir, los módulos
 \begin{figure}[h!]
 	\centering
 	\includegraphics[width=0.9\textwidth]{../results/minimo/figuras/GO_cluster_2_dotplot.pdf}
-	\caption{Diez términos de procesos biológicos de Gene Ontology más significativos en el módulo 2 (señalización de TGF-$\beta$/SMAD). Fuente: \texttt{results/minimo/figuras/GO\_cluster\_2\_dotplot.pdf}.}
+	\caption{Diez términos de procesos biológicos de Gene Ontology más significativos en el módulo 2 (señalización de TGF-$\beta$/SMAD). El eje horizontal es la fracción de los genes del módulo anotados en cada término (\textit{GeneRatio}; vale 1 en todos, porque los diez términos incluyen todos los genes anotados del módulo); el tamaño del punto, el número de genes, y el color, el $p$ ajustado. Fuente: \texttt{results/minimo/figuras/GO\_cluster\_2\_dotplot.pdf}.}
 	\label{fig:go_modulo2}
 \end{figure}
 
@@ -118,7 +118,7 @@ El umbral más alto con el que cada gen mantuvo alguna interacción (archivo \te
 \begin{figure}[h!]
 	\centering
 	\includegraphics[width=0.9\textwidth]{../results/ampliaciones/A1_umbrales/barrido_umbrales.pdf}
-	\caption{Genes con interacción, interacciones, módulos de Louvain (todos y de 5 genes o más) y modularidad frente al umbral de STRING. La línea discontinua marca el umbral 700 del análisis mínimo. Fuente: \texttt{results/ampliaciones/A1\_umbrales/barrido\_umbrales.pdf}.}
+	\caption{Genes con interacción, interacciones, módulos de Louvain (todos y de 5 genes o más) y modularidad frente al umbral de STRING. El eje horizontal es el umbral de puntuación de STRING en los cuatro paneles. En el de módulos, los puntos negros cuentan todos los módulos y los triángulos azules, solo los de 5 genes o más. La línea discontinua marca el umbral 700 del análisis mínimo. Fuente: \texttt{results/ampliaciones/A1\_umbrales/barrido\_umbrales.pdf}.}
 	\label{fig:a1}
 \end{figure}
 
@@ -148,7 +148,7 @@ La red real tuvo una modularidad, una transitividad y una asortatividad por grad
 \begin{figure}[h!]
 	\centering
 	\includegraphics[page=1,width=\textwidth]{../results/ampliaciones/A2_redes_aleatorias/A2_redes_aleatorias.pdf}
-	\caption{Modularidad de Louvain en 1000 redes aleatorias de cada modelo (histogramas) y en la red real (línea roja). Fuente: \texttt{results/ampliaciones/A2\_redes\_aleatorias/A2\_redes\_aleatorias.pdf}.}
+	\caption{Modularidad de Louvain en 1000 redes aleatorias de cada modelo (histogramas azules; a la izquierda, Erd\H{o}s--R\'enyi, y a la derecha, con el grado conservado) y en la red real (línea roja). La leyenda da el valor de la red real. Fuente: \texttt{results/ampliaciones/A2\_redes\_aleatorias/A2\_redes\_aleatorias.pdf}.}
 	\label{fig:a2}
 \end{figure}
 
@@ -180,7 +180,7 @@ Con el corte del 20 \% más alto hubo siete hubs (grado de 9 o más: \textit{TGF
 \begin{figure}[h!]
 	\centering
 	\includegraphics[page=2,width=0.75\textwidth]{../results/ampliaciones/A3_ataque_hubs/A3_ataque_hubs.pdf}
-	\caption{Grado e intermediación de cada gen. Las líneas discontinuas marcan los cortes del 20 \% más alto de cada medida. Fuente: \texttt{results/ampliaciones/A3\_ataque\_hubs/A3\_ataque\_hubs.pdf}.}
+	\caption{Grado (eje horizontal) e intermediación (eje vertical) de cada gen; cada punto es un gen. En rosa, los que son a la vez hub y cuello de botella; en rojo, solo hub; en azul, solo cuello de botella, y en gris, ninguno. Las líneas discontinuas marcan los cortes del 20 \% más alto de cada medida. Fuente: \texttt{results/ampliaciones/A3\_ataque\_hubs/A3\_ataque\_hubs.pdf}.}
 	\label{fig:a3hubs}
 \end{figure}
 
@@ -294,14 +294,14 @@ En BP, los tres primeros términos tras la simplificación fueron \textit{extrac
 \begin{figure}[h!]
 	\centering
 	\includegraphics[page=4,width=0.9\textwidth]{../results/ampliaciones/A5_enriquecimiento/A5_enriquecimiento.pdf}
-	\caption{Red de genes y términos (\texttt{cnetplot}) de los cinco primeros procesos biológicos tras quitar los términos redundantes: cada gen se une a los términos en los que está anotado. Fuente: \texttt{results/ampliaciones/A5\_enriquecimiento/A5\_enriquecimiento.pdf}.}
+	\caption{Red de genes y términos (\texttt{cnetplot}) de los cinco primeros procesos biológicos tras quitar los términos redundantes:cada gen se une a los términos en los que está anotado, y el tamaño de cada término indica cuántos genes de la lista tiene. Fuente: \texttt{results/ampliaciones/A5\_enriquecimiento/A5\_enriquecimiento.pdf}.}
 	\label{fig:a5cnet}
 \end{figure}
 
 \begin{figure}[h!]
 	\centering
 	\includegraphics[page=2,width=0.85\textwidth]{../results/ampliaciones/A5_enriquecimiento/A5_enriquecimiento.pdf}
-	\caption{Diez términos más significativos de funciones moleculares tras quitar los términos redundantes. Fuente: \texttt{results/ampliaciones/A5\_enriquecimiento/A5\_enriquecimiento.pdf} (los de componentes celulares están en la página 3 del mismo archivo).}
+	\caption{Diez términos más significativos de funciones moleculares tras quitar los términos redundantes. El eje horizontal es la fracción de genes anotados en cada término (\textit{GeneRatio}); el tamaño del punto, el número de genes, y el color, el $p$ ajustado. Fuente: \texttt{results/ampliaciones/A5\_enriquecimiento/A5\_enriquecimiento.pdf} (los de componentes celulares están en la página 3 del mismo archivo).}
 	\label{fig:a5dot}
 \end{figure}
 
