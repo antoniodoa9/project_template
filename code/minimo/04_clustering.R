@@ -41,12 +41,15 @@ write.table(clusters, opt$salida, sep = "\t", quote = FALSE, row.names = FALSE)
 # Figura de la red coloreada por cluster, como en el ejemplo
 # (la disposición de los nodos también tiene azar, por eso otra vez la semilla)
 # (figura grande, nombres legibles y leyenda con el tamaño de cada módulo)
-pdf(opt$figura, width = 9, height = 9)
+# Sin título dentro (va en el pie de figura del informe); categorical_pal es la paleta de Okabe-Ito, que se distingue
+# también con daltonismo; las aristas entre módulos distintos, en negro y discontinuas, y las de dentro de un módulo, en gris
+pdf(opt$figura, width = 9, height = 9, pointsize = 12)
 colores <- categorical_pal(length(communities))
+entre_modulos <- crossing(communities, g)
 set.seed(123)
 plot(communities, g, col = colores[membership(communities)], mark.col = adjustcolor(colores, 0.25), mark.border = NA,
      vertex.size = 8, vertex.label.cex = 0.85, vertex.label.color = "black", vertex.label.family = "sans",
-     main = "Módulos de Louvain")
+     edge.color = ifelse(entre_modulos, "black", "grey60"), edge.lty = ifelse(entre_modulos, 2, 1))
 legend("topright", bty = "n", fill = colores,
        legend = paste0("Módulo ", seq_along(colores), " (", sizes(communities), " genes)"))
 invisible(dev.off())

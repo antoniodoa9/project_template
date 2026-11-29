@@ -66,18 +66,19 @@ write.table(resumen, file.path(opt$salida, "topologia_resumen.tsv"),
 
 # Figuras, como en el ejemplo: tamaño del nodo según el grado (+3 para que
 # los aislados, con grado 0, también se vean). Con 41 genes las etiquetas
-# se leen, así que se dejan
-pdf(file.path(opt$figuras, "red_fr.pdf"))
+# se leen, así que se dejan. Sin título dentro: el título va en el pie de figura del informe.
+# Colores de la paleta de Okabe-Ito (se distinguen también con daltonismo) y letra de 12 puntos en todas las figuras
+pdf(file.path(opt$figuras, "red_fr.pdf"), pointsize = 12)
 set.seed(123)
-plot(g, layout = layout_with_fr(g), vertex.color = "skyblue",
+plot(g, layout = layout_with_fr(g), vertex.color = "#56B4E9",
      vertex.size = grado + 3, vertex.label.cex = 0.6, vertex.label.color = "black",
-     edge.width = 0.5, main = "Red (Fruchterman-Reingold)")
+     vertex.label.family = "sans", edge.width = 0.5, edge.color = "grey60")
 invisible(dev.off())
 
-pdf(file.path(opt$figuras, "red_circular.pdf"))
-plot(g, layout = layout_in_circle(g), vertex.color = "lightgreen",
+pdf(file.path(opt$figuras, "red_circular.pdf"), pointsize = 12)
+plot(g, layout = layout_in_circle(g), vertex.color = "#56B4E9",
      vertex.size = grado + 3, vertex.label.cex = 0.6, vertex.label.color = "black",
-     edge.width = 0.5, main = "Red (disposición circular)")
+     vertex.label.family = "sans", edge.width = 0.5, edge.color = "grey60")
 invisible(dev.off())
 
 # Resumen para la salida de launch.sh

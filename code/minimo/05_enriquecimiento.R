@@ -58,12 +58,13 @@ tabla_lista <- as.data.frame(enrich_results)
 write.csv2(tabla_lista, file.path(opt$tablas, "GO_lista_completa.csv"), row.names = FALSE)
 
 # Figuras del ejemplo (dotplot y barplot). Con enrichplot hace falta print()
+# Sin título dentro (va en el pie de figura del informe) y con letra de 12 puntos, como las demás figuras
 if (nrow(tabla_lista) > 0) {
   pdf(file.path(opt$figuras, "GO_lista_completa_dotplot.pdf"), width = 9)
-  print(dotplot(enrich_results, showCategory = 10, title = "Enriquecimiento GO (BP), lista completa"))
+  print(dotplot(enrich_results, showCategory = 10, font.size = 12))
   invisible(dev.off())
   pdf(file.path(opt$figuras, "GO_lista_completa_barplot.pdf"), width = 9)
-  print(barplot(enrich_results, showCategory = 10, title = "Enriquecimiento GO (BP), lista completa"))
+  print(barplot(enrich_results, showCategory = 10, font.size = 12))
   invisible(dev.off())
 }
 
@@ -93,8 +94,7 @@ for (i in names(genes_clusters)) {
   write.csv2(tabla_cluster, file.path(opt$tablas, paste0("GO_cluster_", i, ".csv")), row.names = FALSE)
   if (nrow(tabla_cluster) > 0) {
     pdf(file.path(opt$figuras, paste0("GO_cluster_", i, "_dotplot.pdf")), width = 9)
-    print(dotplot(enrichment_results_clusters[[i]], showCategory = 10,
-                  title = paste("Enriquecimiento GO (BP), cluster", i)))
+    print(dotplot(enrichment_results_clusters[[i]], showCategory = 10, font.size = 12, label_format = 45))
     invisible(dev.off())
   }
 }
