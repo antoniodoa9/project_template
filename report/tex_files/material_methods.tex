@@ -23,11 +23,21 @@ La red se analizó como un grafo no dirigido con el paquete de R igraph, versió
 
 \subsection{Detección de módulos}
 
-Los módulos de la red se identificaron con el algoritmo de Louvain \cite{Blondel2008}, implementado en igraph (script \texttt{04\_clustering.R}). Como el algoritmo procesa los nodos en orden aleatorio, se fijó la semilla del generador de números aleatorios en 123 para que el resultado sea reproducible. El análisis se hizo sin los genes aislados, porque cada uno formaría un módulo de un solo gen. Al incluirlos se obtienen los mismos módulos y la misma modularidad. La asignación de genes a módulos se guardó en \texttt{results/minimo/tablas/clusters.tsv}.
+Los módulos de la red se identificaron con el algoritmo de Louvain \cite{Blondel2008}, implementado en igraph (script \texttt{04\_clustering.R}). Louvain busca la partición de los genes en módulos que maximiza la modularidad $Q$ (Ecuación~\ref{eq:Q}):
+\begin{equation}
+	Q = \frac{1}{2m}\sum_{i,j}\left[A_{ij} - \frac{k_i k_j}{2m}\right]\delta(c_i, c_j)
+	\label{eq:Q}
+\end{equation}
+donde $m$ es el número de interacciones, $A_{ij}$ vale 1 si los genes $i$ y $j$ interaccionan y 0 si no, $k_i$ es el grado del gen $i$ y $\delta(c_i, c_j)$ vale 1 si $i$ y $j$ están en el mismo módulo y 0 si no. Como el algoritmo procesa los nodos en orden aleatorio, se fijó la semilla del generador de números aleatorios en 123 para que el resultado sea reproducible. El análisis se hizo sin los genes aislados, porque cada uno formaría un módulo de un solo gen. Al incluirlos se obtienen los mismos módulos y la misma modularidad. La asignación de genes a módulos se guardó en \texttt{results/minimo/tablas/clusters.tsv}.
 
 \subsection{Enriquecimiento funcional}
 
-El enriquecimiento funcional se realizó con la función \texttt{enrichGO} del paquete de R clusterProfiler, versión 4.20.3 \cite{Wu2021}, con las anotaciones de \texttt{org.Hs.eg.db} y los términos de procesos biológicos de Gene Ontology \cite{Ashburner2000} (script \texttt{05\_enriquecimiento.R}). El análisis se basó en un test de sobrerrepresentación (hipergeométrico) y los valores de $p$ se ajustaron por el método de Benjamini-Hochberg; se consideraron significativos los términos con $p$ ajustado menor que 0,05 y valor $q$ menor que 0,2. Para la lista completa de genes se usó como fondo el conjunto de genes con alguna anotación en la HPO (archivo \texttt{genes\_to\_phenotype.txt}, descargado el 28 de noviembre de 2026), porque el fondo por defecto, todos los genes con anotación GO, infla el número de términos. Solo se enriquecieron los módulos con al menos 5 genes, ya que con 2 o 3 genes aparecen términos significativos sin interpretación biológica, y para ellos el fondo fueron los genes de la red. Las tablas se guardaron en \texttt{results/minimo/tablas/} (archivos \texttt{GO\_*.csv}).
+El enriquecimiento funcional se realizó con la función \texttt{enrichGO} del paquete de R clusterProfiler, versión 4.20.3 \cite{Wu2021}, con las anotaciones de \texttt{org.Hs.eg.db} y los términos de procesos biológicos de Gene Ontology \cite{Ashburner2000} (script \texttt{05\_enriquecimiento.R}). El análisis se basó en un test de sobrerrepresentación: para cada término, el valor $p$ es la probabilidad de encontrar por azar al menos $k$ genes de la lista con ese término, según la distribución hipergeométrica (Ecuación~\ref{eq:hiper}):
+\begin{equation}
+	p = \sum_{i=k}^{\min(n,K)} \frac{\binom{K}{i}\binom{N-K}{n-i}}{\binom{N}{n}}
+	\label{eq:hiper}
+\end{equation}
+donde $N$ es el número de genes del fondo, $K$ el de genes del fondo con el término, $n$ el de genes de la lista y $k$ el de genes de la lista con el término. Los valores $p$ se ajustaron por el método de Benjamini-Hochberg. Se consideraron significativos los términos con $p$ ajustado menor que 0,05 y valor $q$ menor que 0,2. Para la lista completa de genes se usó como fondo el conjunto de genes con alguna anotación en la HPO (archivo \texttt{genes\_to\_phenotype.txt}, descargado el 28 de noviembre de 2026), porque el fondo por defecto, todos los genes con anotación GO, infla el número de términos. Solo se enriquecieron los módulos con al menos 5 genes, ya que con 2 o 3 genes aparecen términos significativos sin interpretación biológica, y para ellos el fondo fueron los genes de la red. Las tablas se guardaron en \texttt{results/minimo/tablas/} (archivos \texttt{GO\_*.csv}).
 
 \subsection{Ampliación A1: barrido de umbrales de STRING}
 
