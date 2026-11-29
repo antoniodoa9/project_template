@@ -332,6 +332,16 @@ Para comprobar si el random walk con reinicio (RWR) recupera los genes de la enf
 	\label{fig:a6roc}
 \end{figure}
 
+\subsection{Ampliación A7: red bipartita gen--fenotipo}
+Para comprobar si los genes que interaccionan comparten fenotipos, se comparó su índice de Jaccard con el de 1000 permutaciones de los genes. La red bipartita tuvo 41 genes, 1603 fenotipos y 4571 aristas, y 812 de los 820 pares de genes compartieron al menos un fenotipo (archivo \texttt{A7\_bipartita.tsv} de \texttt{results/ampliaciones/A7\_red\_bipartita/}). Las 75 interacciones de STRING tuvieron un índice de Jaccard medio de 0,232, frente a 0,129 al azar ($p = 0{,}001$), y los pares del mismo módulo de Louvain, de 0,182 frente a 0,130 ($p = 0{,}006$) (Figura~\ref{fig:a7}; archivo \texttt{A7\_resumen.tsv}). Louvain sobre la red de fenotipos dio 4 módulos, con una NMI de 0,528 frente a los de STRING, y de 0,204 al azar ($p = 0{,}001$). El mayor reunió seis genes del módulo 1 y siete del módulo 2 de STRING, y otro, los cinco genes de los módulos 5 y 6 junto con \textit{P4HA2} (archivo \texttt{A7\_genes.tsv}; Figura~\ref{fig:a7matriz}).
+
+\begin{figure}[h!]
+	\centering
+	\includegraphics[page=1,width=\textwidth]{../results/ampliaciones/A7_red_bipartita/A7_red_bipartita.pdf}
+	\caption{Parecido de los fenotipos de los genes de la red frente al azar (ampliación A7): índice de Jaccard medio de los pares de genes que interaccionan en STRING (izquierda) y de los pares del mismo módulo de Louvain (centro), y NMI entre los módulos de la red de fenotipos y los de STRING (derecha). Cada histograma (azul) muestra los valores en 1000 permutaciones de los nombres de los genes sobre la misma red y los mismos módulos; la línea roja marca el valor de la red real, que aparece en la leyenda junto con el valor $p$ empírico. Fuente: \texttt{results/ampliaciones/A7\_red\_bipartita/A7\_red\_bipartita.pdf}.}
+	\label{fig:a7}
+\end{figure}
+
 \subsection{Ampliación A8: embedding de la subred}
 Para comprobar si una representación de cada gen como vector sirve para predecir interacciones y genes de la enfermedad, se calculó el embedding de la subred del umbral 700 de la A6 y se comparó con una referencia en tres pruebas (Tabla~\ref{tab:a8}). El coseno entre los vectores recuperó las interacciones escondidas con un AUC de 0,967, parecido al del índice de Jaccard (0,973), y los grupos de k-means coincidieron con los 12 módulos de Louvain con una NMI de 0,725. Al esconder las semillas, en cambio, el AUC fue de 0,556, por debajo del RWR de la A6 (0,686) y de ordenar los genes solo por su grado (0,622). Ocho de los 20 primeros candidatos estaban también entre los de la A6 con el umbral 700 (archivo \texttt{A8\_candidatos.tsv}). La Figura~\ref{fig:a8pca} muestra los vectores de los 1193 genes proyectados en dos dimensiones, con las 39 semillas en rojo.
 
