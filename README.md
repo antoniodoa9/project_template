@@ -42,20 +42,16 @@ project_template/
 ## Requisitos
 
 - Linux (probado en Ubuntu sobre WSL en Windows 11).
-- R 4.6 (probado con R 4.6.2).
+- R 4.6 (probado con R 4.6.2) con sus herramientas de compilación; en Ubuntu, los paquetes `r-base` y `r-base-dev` del repositorio de CRAN.
 - Python 3 y `curl`, que ya vienen con Ubuntu (probado con el Python 3.12.3 de Ubuntu 24.04). Solo los usa la ampliación A8. No hace falta el paquete `python3-venv`: `setup.sh` crea el entorno de Python sin él.
 - Conexión a internet: el análisis consulta la API de HPO y la de ChEMBL (A9) y descarga los datos de STRING, las anotaciones gen-fenotipo de HPO y la ontología de HPO (`hp.obo`, A7 y A10).
-- Cinco librerías del sistema que necesitan algunos paquetes de R para compilar (`libharfbuzz-dev` y `libfribidi-dev`, para el paquete `textshaping`, del que dependen de forma indirecta `enrichplot` y `clusterProfiler`). Es lo único que requiere permisos de administrador, y solo hay que hacerlo una vez:
-
-```bash
-sudo apt install -y libcurl4-openssl-dev libuv1-dev libcairo2-dev libharfbuzz-dev libfribidi-dev
-```
+- No hace falta instalar librerías del sistema ni usar `sudo`. En Ubuntu, `setup.sh` descarga los paquetes de R ya compilados (binarios) de Posit Package Manager, con las versiones de CRAN del 28/11/2026. Si a algún binario le falta una librería del sistema, `setup.sh` compila ese paquete desde el código fuente con la copia de la librería que trae el propio paquete (y, para el paquete `fs`, instala `cmake` con `pip` dentro del repositorio). Probado el 29/11/2026 en un Ubuntu 24.04 limpio en Docker, con R 4.6.2 de CRAN y sin ninguna librería de desarrollo: `setup.sh` y `launch.sh` terminaron bien y dieron las mismas cifras que en el resto de pruebas. Si `bioconductor.org` no responde, `setup.sh` instala los paquetes de Bioconductor desde la copia de Posit, con la misma versión de Bioconductor (3.24); se probó así el mismo 29/11/2026, porque `bioconductor.org` estuvo caído varias horas, y las cifras salieron iguales. En otros sistemas Linux los paquetes se compilan desde CRAN y pueden pedir librerías de desarrollo (ver Solución de problemas).
 
 Los paquetes de R los instala `setup.sh` (no hace falta instalarlos a mano): `igraph`, `optparse`, `httr`, `jsonlite` y `BiocManager` (CRAN); `STRINGdb`, `clusterProfiler`, `org.Hs.eg.db` y `enrichplot` (Bioconductor). Los de Python también, en un entorno virtual dentro del repositorio (`software/venv_py`), con las versiones probadas: `numpy`, `scipy`, `scikit-learn`, `igraph` y `matplotlib`.
 
 ## Cómo ejecutarlo
 
-Antes, una sola vez, hay que instalar las librerías del sistema del apartado anterior. Después, desde una terminal, en una carpeta cualquiera:
+Desde una terminal, en una carpeta cualquiera:
 
 ```bash
 git clone https://github.com/antoniodoa9/project_template.git
@@ -64,7 +60,7 @@ cd project_template
 ./code/launch.sh
 ```
 
-- `setup.sh` instala los paquetes de R en `software/deps_R` y los de Python en `software/venv_py`, dentro del repositorio, sin `sudo` y sin escribir nada fuera de él. La primera vez tarda unos 7 minutos; si se vuelve a ejecutar, solo instala lo que falte. Termina con el mensaje `setup.sh terminado`.
+- `setup.sh` instala los paquetes de R en `software/deps_R` y los de Python en `software/venv_py`, dentro del repositorio, sin `sudo` y sin escribir nada fuera de él. La primera vez tarda unos 3 minutos (algo más si tiene que compilar algún paquete); si se vuelve a ejecutar, solo instala lo que falte. Termina con el mensaje `setup.sh terminado`.
 - `launch.sh` ejecuta los scripts en orden y escribe todos los resultados en `results/`. En la terminal muestra un título antes de cada parte (`===== ANÁLISIS MÍNIMO =====`, `== 02_red.R: red de STRING ==`, `===== AMPLIACIONES =====`, `== A1. Barrido de umbrales de STRING ==`...) seguido del resumen que imprime cada script, y termina con `launch.sh terminado`. La primera vez descarga los datos de STRING (unos 25 MB) en `results/string_data/`.
 
 Los dos scripts funcionan desde cualquier carpeta, porque cada uno se sitúa en `code/` al empezar.
@@ -240,13 +236,15 @@ Rscript minimo/02_red.R --help
 
 | Problema | Causa | Solución |
 |---|---|---|
-| `setup.sh` falla al compilar un paquete y el error menciona `curl`, `uv`, `cairo`, `harfbuzz`, `fribidi` o `textshaping`, o termina con `Faltan paquetes: clusterProfiler, enrichplot` | Faltan librerías del sistema | `sudo apt install -y libcurl4-openssl-dev libuv1-dev libcairo2-dev libharfbuzz-dev libfribidi-dev` y volver a ejecutar `./code/setup.sh` |
+| `setup.sh` termina con `No cargan: ...` o falla al compilar un paquete y el error menciona `curl`, `uv`, `cairo`, `harfbuzz`, `fribidi` o `textshaping` | El sistema no es Ubuntu (no hay binarios de Posit) o Posit no respondió, y faltan librerías de desarrollo para compilar | En Ubuntu, volver a ejecutar `./code/setup.sh` cuando haya conexión. Si no, el administrador puede instalar `libcurl4-openssl-dev libuv1-dev libcairo2-dev libharfbuzz-dev libfribidi-dev` (en Debian o Ubuntu, con `sudo apt install -y ...`) |
+| En la salida de `setup.sh` aparecen líneas `ERROR: lazy loading failed for package ...` y después `Se compilan desde el código fuente porque el binario no carga: ...` | Normal: algún binario necesitaba una librería que no está en el sistema y `setup.sh` lo está compilando | Nada; esperar a `setup.sh terminado` |
 | `setup.sh` se para con `Faltan paquetes: ...` | Se cortó una descarga (por ejemplo `org.Hs.eg.db`, que es grande) | Volver a ejecutar `./code/setup.sh`: solo instala lo que falte |
 | `setup.sh` falla al crear el entorno de Python o al descargar `get-pip.py` | No hay conexión con `bootstrap.pypa.io` o el sistema no tiene `python3` o `curl` | Comprobar la conexión y que `python3 --version` y `curl --version` funcionan, y volver a ejecutar `./code/setup.sh` |
 | `docker: Cannot connect to the Docker daemon` o `docker: command not found` | Docker no está en marcha (en Windows, Docker Desktop cerrado o sin la integración con WSL) | Abrir Docker Desktop y, en Settings, Resources, WSL integration, activar la distribución de Ubuntu; o en Linux, `sudo systemctl start docker` |
 | `permission denied while trying to connect to the Docker daemon socket` | El usuario no está en el grupo `docker` | Pedir al administrador que lo añada (`sudo usermod -aG docker $USER`) y volver a entrar en la sesión |
 | `Permission denied` al ejecutar `./code/setup.sh` o `./code/launch.sh` | El archivo perdió el permiso de ejecución (por ejemplo, al copiarlo desde Windows) | `chmod +x code/setup.sh code/launch.sh` |
 | `A9_chembl.R` termina con un error HTTP (por ejemplo 500 o 503) y `launch.sh` muestra `AVISO: la A9 no ha terminado` | La API de ChEMBL del EBI no responde en ese momento (el script ya repite cada descarga hasta 5 veces). `launch.sh` sigue con el resto del análisis | Esperar unos minutos y repetir solo la A9 desde `code/`: `export R_LIBS_USER=$(pwd)/../software/deps_R` y después la línea de la A9 de `launch.sh` (`Rscript ampliaciones/A9_chembl.R ...`) |
+| `02_red.R` se para con `Cannot create a graph object because the edge data frame contains NAs` | Se cortó la descarga de las interacciones de STRING (el archivo de `results/string_data/` quedó incompleto; pasó una vez en las pruebas del 29/11) | Borrar la carpeta `results/string_data/` y volver a ejecutar `./code/launch.sh` |
 | `01_genes.R` termina con un error HTTP | La API de HPO no responde en ese momento | Comprobar la conexión y volver a ejecutar `./code/launch.sh` |
 | `05_enriquecimiento.R` o `A5_enriquecimiento.R` se paran con `Timeout of 60 seconds was reached` | La descarga de `genes_to_phenotype.txt` de HPO tarda más de lo que R espera por defecto (60 segundos) | `launch.sh` ya da hasta 10 minutos a cada descarga (`R_DEFAULT_INTERNET_TIMEOUT=600`). Si se ejecuta un script suelto, antes hacer `export R_DEFAULT_INTERNET_TIMEOUT=600`. Si aun así falla, la conexión es muy lenta: volver a ejecutar `./code/launch.sh` |
 | Durante `05_enriquecimiento.R` y `A5_enriquecimiento.R` salen mensajes `'select()' returned 1:1 mapping...` y los avisos `0.06% of input gene IDs are fail to map` y `semData is not provided` | Son mensajes normales de `clusterProfiler`: al traducir los nombres de los genes a identificadores Entrez, unos pocos genes del fondo no tienen identificador; y `simplify()` calcula por su cuenta el parecido entre términos de GO | Nada: el análisis es correcto |
