@@ -220,16 +220,20 @@ with open(os.path.join(opt.salida, "A8_resumen.tsv"), "w") as f:
 # ========================= 6. Figura =========================
 # =============================================================
 # PCA de los vectores a 2 dimensiones, solo para dibujar: las distancias se miden siempre con los vectores completos, no en el dibujo
+# Sin título dentro (va en el pie de figura del informe), bermellón de Okabe-Ito para las semillas, como el rojo
+# de las figuras de R, y letra de 12 puntos
 xy = PCA(n_components=2, random_state=123).fit_transform(X)
+plt.rcParams["font.size"] = 12
 plt.figure(figsize=(7, 6))
 plt.scatter(xy[~es_semilla, 0], xy[~es_semilla, 1], s=8, c="grey", alpha=0.5, label="Vecinos (no HPO)")
-plt.scatter(xy[es_semilla, 0], xy[es_semilla, 1], s=30, c="red", label="Semillas (HPO)")
+plt.scatter(xy[es_semilla, 0], xy[es_semilla, 1], s=30, c="#D55E00", label="Semillas (HPO)")
+# Nombre solo de las semillas fuera del grupo denso de abajo a la izquierda, donde los nombres se taparían
 for i in ids:
-    plt.annotate(genes[i], xy[i], fontsize=6)
+    if xy[i, 0] > 0.1 or xy[i, 1] > 0.1:
+        plt.annotate(genes[i], xy[i], fontsize=9, xytext=(4, 2), textcoords="offset points")
 plt.xlabel("PC1")
 plt.ylabel("PC2")
-plt.title("Embedding de la subred de 700 (PCA de los vectores)")
-plt.legend()
+plt.legend(frameon=False)
 # Sin fecha de creación en el PDF, para que dos ejecuciones den el mismo archivo
 plt.savefig(os.path.join(opt.salida, "A8_pca.pdf"), metadata={"CreationDate": None})
 plt.close()

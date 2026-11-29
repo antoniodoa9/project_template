@@ -225,7 +225,8 @@ if (700 %in% umbrales) {
 
 # Curva ROC de cada umbral: para cada fracción de genes no HPO que se acepta (1 - especificidad), la fracción de semillas escondidas que se recupera (sensibilidad)
 # Es la distribución acumulada de 1 - AUC de cada semilla escondida, y el área bajo ella es el AUC medio
-pdf(file.path(opt$salida, "A6_roc.pdf"))
+# Sin título dentro (va en el pie de figura del informe), colores de Okabe-Ito y letra de 12 puntos
+pdf(file.path(opt$salida, "A6_roc.pdf"), pointsize = 12)
 for (u in umbrales) {
   v <- validacion[validacion$umbral == u, ]
   
@@ -234,23 +235,27 @@ for (u in umbrales) {
        verticals = TRUE, 
        xlim = c(0, 1), 
        ylim = c(0, 1),
-    main = paste("Curva ROC del RWR, umbral", u), xlab = "1 - especificidad", ylab = "Sensibilidad")
+    main = "", xlab = "1 - especificidad", ylab = "Sensibilidad", col.01line = NA)
   
-  lines(ecdf(1 - v$auc_kfold), do.points = FALSE, verticals = TRUE, col = "red")
-  abline(0, 1, lty = 2, col = "grey")
-  legend("bottomright", lty = c(1, 1, 2), col = c("black", "red", "grey"),
-    legend = c(paste("Leave-one-out, AUC", round(mean(v$auc_loo), 3)),
-      paste(opt$bloques, "bloques, AUC", round(mean(v$auc_kfold), 3)),
+  lines(ecdf(1 - v$auc_kfold), do.points = FALSE, verticals = TRUE, col = "#D55E00", col.01line = NA)
+  abline(0, 1, lty = 2, col = "grey40")
+  legend("bottomright", bty = "n", lty = c(1, 1, 2), col = c("black", "#D55E00", "grey40"),
+    legend = c(paste("Leave-one-out, AUC", sprintf("%.3f", mean(v$auc_loo))),
+      paste(opt$bloques, "bloques, AUC", sprintf("%.3f", mean(v$auc_kfold))),
       "Azar, AUC 0.5"))
 }
 
 # Histograma de los AUC con semillas al azar y el AUC real en rojo, como la modularidad frente a redes aleatorias en Topología II (Perkins)
+# El eje X va solo desde el AUC más bajo hasta el más alto (redondeados), y no hasta 1, para que no sobre eje,
+# y el eje Y llega un 25 % por encima de la barra más alta para que la leyenda no la tape
 if (700 %in% umbrales) {
-  hist(auc_azar, xlim = c(min(auc_azar, 0.5), 1), col = "grey80",
-    main = paste0("AUC con semillas al azar de grado parecido, umbral 700\nEn rojo, los genes de HPO: AUC ", round(auc_real, 3), ", p empírico ", signif(p_empirico, 2)),
-    xlab = "AUC medio (leave-one-out)", ylab = "Repeticiones")
-  
-  abline(v = auc_real, col = "red", lwd = 3)
+  alto <- max(hist(auc_azar, breaks = 20, plot = FALSE)$counts)
+  hist(auc_azar, breaks = 20, xlim = range(pretty(c(auc_azar, auc_real))), ylim = c(0, 1.25 * alto), col = "#56B4E9", border = "white",
+    main = "", xlab = "AUC medio (leave-one-out)", ylab = "Conjuntos al azar")
+  box(bty = "l")
+  abline(v = auc_real, col = "#D55E00", lwd = 2)
+  legend("topleft", bty = "n", lwd = c(2, NA), col = "#D55E00",
+    legend = c(paste("Genes de HPO: AUC", round(auc_real, 3)), paste("p empírico", signif(p_empirico, 2))))
 }
 invisible(dev.off())
 

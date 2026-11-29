@@ -204,14 +204,22 @@ write.table(data.frame(repeticion = seq_len(opt$azar), azar),
             sep = "\t", quote = FALSE, row.names = FALSE)
 
 # Figura: para cada conjunto, el histograma de los conjuntos al azar y en rojo el real, como en la A6
-pdf(file.path(opt$salida, "A9_azar.pdf"), width = 11, height = 4)
-par(mfrow = c(1, 3))
+# Cada panel lleva solo el nombre del conjunto, y el valor real y el p empírico van en la leyenda; el título de la
+# figura va en el pie del informe. Colores de Okabe-Ito y letra de 12 puntos, como en las demás figuras
+titulos <- c(semillas = "Semillas", A6 = "Candidatos de la A6", A8 = "Candidatos de la A8")
+pdf(file.path(opt$salida, "A9_azar.pdf"), width = 11, height = 4, pointsize = 12)
+par(mfrow = c(1, 3), cex = 1)
 for (nombre in names(conjuntos)) {
-  hist(azar[, nombre], breaks = seq(-0.5, max(azar[, nombre], real[nombre]) + 0.5, 1), col = "grey80",
-    xlim = c(0, max(azar[, nombre], real[nombre]) + 1),
-    main = paste0(nombre, ": ", real[nombre], " de ", resumen[nombre, "genes"], " con fármaco\np empírico ", signif(p_empirico[nombre], 2)),
+  # sitio arriba para la leyenda; la línea roja llega solo un poco por encima de la barra más alta
+  h <- hist(azar[, nombre], breaks = seq(-0.5, max(azar[, nombre], real[nombre]) + 0.5, 1), plot = FALSE)
+  hist(azar[, nombre], breaks = seq(-0.5, max(azar[, nombre], real[nombre]) + 0.5, 1), col = "#56B4E9", border = "white",
+    xlim = c(-0.5, max(azar[, nombre], real[nombre]) + 0.5), ylim = c(0, 1.45 * max(h$counts)),
+    main = if (nombre %in% names(titulos)) titulos[[nombre]] else nombre,
     xlab = "Genes con fármaco en el conjunto al azar", ylab = "Conjuntos al azar")
-  abline(v = real[nombre], col = "red", lwd = 2)
+  box(bty = "l")
+  segments(real[nombre], 0, real[nombre], 1.05 * max(h$counts), col = "#D55E00", lwd = 2)
+  legend("topright", bty = "n", lwd = c(2, NA), col = "#D55E00",
+    legend = c(paste0("Real: ", real[nombre], " de ", resumen[nombre, "genes"]), paste("p empírico", signif(p_empirico[nombre], 2))))
 }
 invisible(dev.off())
 

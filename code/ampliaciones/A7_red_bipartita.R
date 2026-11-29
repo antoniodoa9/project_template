@@ -157,22 +157,33 @@ write.table(data.frame(repeticion = seq_len(opt$repeticiones), jaccard_interacci
                        jaccard_mismo_modulo = azar_modulo, nmi = azar_nmi),
             file.path(opt$salida, "A7_azar.tsv"), sep = "\t", quote = FALSE, row.names = FALSE)
 
-# Figura: una página con los tres histogramas al azar y el valor real en rojo, y otra con la matriz de Jaccard
-pdf(file.path(opt$salida, "A7_red_bipartita.pdf"), width = 11, height = 5)
-par(mfrow = c(1, 3))
+# Figura: una página con los tres histogramas al azar y el valor real en rojo, y otra con la matriz de Jaccard.
+# Cada panel lleva un título corto para distinguirlo, y el valor real y el p empírico van en la leyenda; el título
+# de la figura va en el pie del informe. Colores de Okabe-Ito y letra de 12 puntos, como en las demás figuras
+pdf(file.path(opt$salida, "A7_red_bipartita.pdf"), width = 11, height = 5, pointsize = 12)
+par(mfrow = c(1, 3), cex = 1)
 dibujar <- function(azar, real, titulo, eje) {
-  hist(azar, breaks = 30, col = "grey80", xlim = range(c(azar, real)), main = titulo, xlab = eje, ylab = "Repeticiones al azar")
-  abline(v = real, col = "red", lwd = 2)
+  # sitio arriba para la leyenda; la línea roja llega solo un poco por encima de la barra más alta
+  h <- hist(azar, breaks = 30, plot = FALSE)
+  hist(azar, breaks = 30, col = "#56B4E9", border = "white", xlim = range(pretty(c(azar, real))), ylim = c(0, 1.4 * max(h$counts)),
+       main = titulo, xlab = eje, ylab = "Repeticiones al azar")
+  box(bty = "l")
+  segments(real, 0, real, 1.05 * max(h$counts), col = "#D55E00", lwd = 2)
+  legend("topleft", bty = "n", lwd = c(2, NA), col = "#D55E00",
+         legend = c(paste("Red real:", round(real, 3)), paste("p empírico", signif(p_emp(real, azar), 2))))
 }
-dibujar(azar_aristas, real_aristas, paste0("Interacciones de STRING\np empírico ", signif(p_emp(real_aristas, azar_aristas), 2)), "Jaccard medio")
-dibujar(azar_modulo, real_modulo, paste0("Mismo módulo de Louvain\np empírico ", signif(p_emp(real_modulo, azar_modulo), 2)), "Jaccard medio")
-dibujar(azar_nmi, real_nmi, paste0("Módulos de fenotipos frente a STRING\np empírico ", signif(p_emp(real_nmi, azar_nmi), 2)), "NMI")
-par(mfrow = c(1, 1))
+dibujar(azar_aristas, real_aristas, "Interacciones de STRING", "Jaccard medio")
+dibujar(azar_modulo, real_modulo, "Mismo módulo de Louvain", "Jaccard medio")
+dibujar(azar_nmi, real_nmi, "Fenotipos frente a STRING", "NMI")
+par(mfrow = c(1, 1), pty = "s", mar = c(5, 5, 1, 7))
 orden <- V(g)$name[order(modulo, V(g)$name)]
-image(J[orden, orden][, rev(seq_along(orden))], axes = FALSE, col = hcl.colors(30, "YlOrRd", rev = TRUE),
-      main = "Jaccard entre los genes de la red, ordenados por módulo de Louvain")
-axis(1, at = seq(0, 1, length.out = length(orden)), labels = orden, las = 2, cex.axis = 0.5)
-axis(2, at = seq(0, 1, length.out = length(orden)), labels = rev(orden), las = 2, cex.axis = 0.5)
+# Escala de un solo color, de blanco (Jaccard 0) a azul oscuro (Jaccard alto)
+image(J[orden, orden][, rev(seq_along(orden))], axes = FALSE, col = colorRampPalette(c("white", "#0072B2"))(30))
+axis(1, at = seq(0, 1, length.out = length(orden)), labels = orden, las = 2, cex.axis = 0.6)
+axis(2, at = seq(0, 1, length.out = length(orden)), labels = rev(orden), las = 2, cex.axis = 0.6)
+# Escala de color a la derecha, fuera de la matriz
+legend("right", inset = c(-0.2, 0), xpd = TRUE, bty = "n", title = "Jaccard",
+       fill = colorRampPalette(c("white", "#0072B2"))(30)[c(1, 10, 20, 30)], legend = round(seq(min(J), max(J), length.out = 4), 2))
 invisible(dev.off())
 
 cat("HPO", version_hpo, ":", length(gf), "genes,", sum(V(b)$type), "fenotipos,", ecount(b), "aristas gen-fenotipo (quitadas",

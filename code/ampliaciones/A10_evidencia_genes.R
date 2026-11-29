@@ -119,13 +119,14 @@ write.table(modulos, file.path(opt$salida, "A10_modulos_red_fuerte.tsv"), sep = 
 
 # 4. Figura: la red completa con cada gen coloreado por su evidencia (misma semilla que la figura de 04_clustering.R)
 # y, si está la A6, el AUC de cada semilla según su evidencia
-colores <- c(frecuente = "#7fbf7b", ocasional = "#fdb863", muy_rara = "#f4a582")
-pdf(file.path(opt$salida, "A10_evidencia.pdf"), width = 9, height = 9)
+# Sin título dentro (va en el pie de figura del informe), colores de Okabe-Ito (se distinguen también con
+# daltonismo) y letra de 12 puntos, como en las demás figuras
+colores <- c(frecuente = "#009E73", ocasional = "#E69F00", muy_rara = "#CC79A7")
+pdf(file.path(opt$salida, "A10_evidencia.pdf"), width = 9, height = 9, pointsize = 12)
 grupo_nodo <- evidencia$grupo[match(V(red_completa)$name, evidencia$gen)]
 set.seed(123)
 plot(red_completa, vertex.color = colores[grupo_nodo], vertex.size = 9, vertex.label.cex = 0.9,
-     vertex.label.color = "black", vertex.label.family = "sans", edge.color = "grey60",
-     main = "Evidencia de cada gen: frecuencia de la disección en sus enfermedades")
+     vertex.label.color = "black", vertex.label.family = "sans", edge.color = "grey60")
 legend("topright", bty = "n", fill = colores,
        legend = c("Frecuente (30 % o más)", "Ocasional (5-29 %)", "Muy rara (menos del 5 %)"))
 if (!is.null(evidencia$auc_loo_A6_700)) {
@@ -135,12 +136,11 @@ if (!is.null(evidencia$auc_loo_A6_700)) {
   set.seed(123)
   x <- as.numeric(con_auc$grupo) + runif(nrow(con_auc), -0.15, 0.15)
   plot(x, con_auc$auc_loo_A6_700, xlim = c(0.5, 3.5), ylim = c(0, 1), xaxt = "n", pch = 19,
-       col = ifelse(con_auc$grado_string > 0, "black", "red"),
-       xlab = "Evidencia del gen", ylab = "AUC leave-one-out de la semilla (A6, umbral 700)",
-       main = "Recuperación de cada semilla por el RWR según su evidencia")
+       col = ifelse(con_auc$grado_string > 0, "black", "#D55E00"),
+       xlab = "Evidencia del gen", ylab = "AUC leave-one-out de la semilla (A6, umbral 700)")
   axis(1, at = 1:3, labels = c("Frecuente", "Ocasional", "Muy rara"))
   abline(h = 0.5, lty = 2, col = "grey50")
-  legend("right", bty = "n", pch = 19, col = c("black", "red"),
+  legend(2, 0.35, xjust = 0.5, bty = "n", pch = 19, col = c("black", "#D55E00"),
          legend = c("Con interacciones en la red del mínimo", "Sin interacciones en la red del mínimo"))
 }
 invisible(dev.off())
