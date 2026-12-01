@@ -12,6 +12,33 @@
 	\label{fig:go_modulo2}
 \end{figure}
 
+\begin{table}[h!]
+	\footnotesize
+	\setlength{\tabcolsep}{4pt}
+	\renewcommand{\arraystretch}{1.25}
+	\caption{Red de STRING con cada umbral de puntuación. Entre paréntesis, módulos de 5 genes o más. Fuente: \texttt{results/ampliaciones/A1\_umbrales/barrido\_umbrales.tsv}.}
+	\label{tab:a1}
+	\begin{tabular}{rcccccc}
+		\hline
+		Umbral & Con interacción & Sin interacción & Interacciones & Comp. mayor & Módulos & Modularidad \tabularnewline
+		\hline
+		400 & 39 & 2 & 216 & 36 & 4 (3) & 0,204 \tabularnewline
+		500 & 35 & 6 & 149 & 32 & 5 (2) & 0,294 \tabularnewline
+		600 & 35 & 6 & 106 & 32 & 4 (2) & 0,394 \tabularnewline
+		700 & 31 & 10 & 75 & 26 & 6 (2) & 0,432 \tabularnewline
+		800 & 28 & 13 & 56 & 23 & 6 (2) & 0,473 \tabularnewline
+		900 & 24 & 17 & 42 & 19 & 5 (2) & 0,395 \tabularnewline
+		\hline
+	\end{tabular}
+\end{table}
+
+\begin{figure}[h!]
+	\centering
+	\includegraphics[width=0.9\textwidth]{../results/ampliaciones/A1_umbrales/barrido_umbrales.pdf}
+	\caption{Genes con interacción, interacciones, módulos de Louvain (todos y de 5 genes o más) y modularidad frente al umbral de STRING. El eje horizontal es el umbral de puntuación de STRING en los cuatro paneles. En el de módulos, los puntos negros cuentan todos los módulos y los triángulos azules, solo los de 5 genes o más. La línea discontinua marca el umbral 700 del análisis mínimo. Fuente: \texttt{results/ampliaciones/A1\_umbrales/barrido\_umbrales.pdf}.}
+	\label{fig:a1}
+\end{figure}
+
 % Ampliaciones A6, A8 y A9 (Nico). Lo de Aitana (Figura 3, A1, A3, A4, A5, A7 y A10) va antes de este bloque, en el orden en que se cita
 
 \begin{table}[h!]
