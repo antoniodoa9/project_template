@@ -89,6 +89,7 @@ docker run --rm --user "$(id -u):$(id -g)" -v "$(pwd)/results:/proyecto/results"
 |---|---|---|
 | Término HPO | HP:0002647 (*Aortic dissection*) | Término elegido de la lista de la asignatura |
 | Versión de STRING | 12.5, *Homo sapiens* (9606) | Versión fija, para que el resultado no cambie |
+| Versión de HPO | La vigente al ejecutar (API de HPO y `releases/latest`); los resultados del informe son de la 2026-09-01, ejecutados el 01/12/2026 | La API de HPO sirve siempre la versión vigente; si se publica una nueva, el número de genes y las cifras pueden cambiar algo |
 | Umbral de puntuación de STRING | 700 (confianza alta) | Es el corte de confianza alta de STRING. Con 800 se quedan sin ninguna interacción 13 de los 41 genes; con 700, 10 (ver la ampliación A1) |
 | Red | No dirigida, sin interacciones repetidas | Una interacción entre dos proteínas no tiene dirección, y STRINGdb puede devolver la misma pareja más de una vez |
 | Semilla | `set.seed(123)` | Louvain y la disposición de las figuras tienen una parte aleatoria |
