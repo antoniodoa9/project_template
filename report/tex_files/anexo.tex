@@ -92,6 +92,60 @@
 	\label{fig:a3curva}
 \end{figure}
 
+\begin{table}[h!]
+	\renewcommand{\arraystretch}{1.25}
+	\caption{Algoritmos de clustering aplicados a la red del análisis mínimo (umbral 700). Fuente: \texttt{results/ampliaciones/A4\_clusterings/A4\_resumen.tsv}.}
+	\label{tab:a4}
+	\begin{tabular}{lccll}
+		\hline
+		Algoritmo & Módulos & Modularidad & NMI frente a Louvain & Tamaños \tabularnewline
+		\hline
+		Louvain & 6 & 0,432 & 1,00 & 10, 10, 3, 3, 3, 2 \tabularnewline
+		Leiden & 6 & 0,432 & 1,00 & 10, 10, 3, 3, 3, 2 \tabularnewline
+		\textit{Fast greedy} & 6 & 0,432 & 1,00 & 10, 10, 3, 3, 3, 2 \tabularnewline
+		\textit{Walktrap} & 7 & 0,422 & 0,95 & 10, 8, 3, 3, 3, 2, 2 \tabularnewline
+		\textit{Infomap} & 6 & 0,432 & 1,00 & 10, 10, 3, 3, 3, 2 \tabularnewline
+		\textit{Label propagation} & 4 & 0,403 & 0,83 & 13, 13, 3, 2 \tabularnewline
+		\textit{Edge betweenness} & 8 & 0,412 & 0,92 & 10, 7, 3, 3, 3, 2, 2, 1 \tabularnewline
+		\hline
+	\end{tabular}
+\end{table}
+
+\begin{table}[h!]
+	\renewcommand{\arraystretch}{1.25}
+	\caption{Louvain con distintos valores del parámetro \texttt{resolution} (umbral 700). Fuente: \texttt{results/ampliaciones/A4\_clusterings/A4\_resolution.tsv}.}
+	\label{tab:a4res}
+	\begin{tabular}{ccccl}
+		\hline
+		\texttt{resolution} & Módulos & Modularidad & NMI frente a Louvain & Tamaños \tabularnewline
+		\hline
+		0,5 & 4 & 0,403 & 0,83 & 13, 13, 3, 2 \tabularnewline
+		1 & 6 & 0,432 & 1,00 & 10, 10, 3, 3, 3, 2 \tabularnewline
+		1,5 & 7 & 0,371 & 0,93 & 10, 5, 5, 3, 3, 3, 2 \tabularnewline
+		\hline
+	\end{tabular}
+\end{table}
+
+\begin{table}[h!]
+	\footnotesize
+	\setlength{\tabcolsep}{3.5pt}
+	\renewcommand{\arraystretch}{1.25}
+	\caption{Modularidad de cada algoritmo con cada umbral de STRING. Fuente: \texttt{results/ampliaciones/A4\_clusterings/A4\_umbral\_algoritmo.tsv}.}
+	\label{tab:a4umbral}
+	\begin{tabular}{rccccccc}
+		\hline
+		Umbral & Louvain & Leiden & \textit{Fast greedy} & \textit{Walktrap} & \textit{Infomap} & \textit{Label prop.} & \textit{Edge betw.} \tabularnewline
+		\hline
+		400 & 0,204 & 0,205 & 0,202 & 0,189 & 0,027 & 0,027 & 0,043 \tabularnewline
+		500 & 0,294 & 0,294 & 0,289 & 0,276 & 0,077 & 0,039 & 0,232 \tabularnewline
+		600 & 0,394 & 0,394 & 0,385 & 0,391 & 0,391 & 0,055 & 0,202 \tabularnewline
+		700 & 0,432 & 0,432 & 0,432 & 0,422 & 0,432 & 0,403 & 0,412 \tabularnewline
+		800 & 0,473 & 0,473 & 0,473 & 0,473 & 0,473 & 0,473 & 0,473 \tabularnewline
+		900 & 0,395 & 0,378 & 0,395 & 0,395 & 0,395 & 0,175 & 0,395 \tabularnewline
+		\hline
+	\end{tabular}
+\end{table}
+
 % Ampliaciones A6, A8 y A9 (Nico). Lo de Aitana (Figura 3, A1, A3, A4, A5, A7 y A10) va antes de este bloque, en el orden en que se cita
 
 \begin{table}[h!]
