@@ -39,6 +39,59 @@
 	\label{fig:a1}
 \end{figure}
 
+\begin{table}[h!]
+	\renewcommand{\arraystretch}{1.25}
+	\caption{Hubs y cuellos de botella de la red (el 20 \% de grado más alto y el 20 \% de intermediación más alta). Fuente: \texttt{results/ampliaciones/A3\_ataque\_hubs/A3\_hubs\_cuellos.tsv}.}
+	\label{tab:a3hubs}
+	\begin{tabular}{lccll}
+		\hline
+		Gen & Grado & Intermediación & Módulo & Tipo \tabularnewline
+		\hline
+		\textit{SMAD3} & 9 & 56,2 & 2 & Hub y cuello de botella \tabularnewline
+		\textit{COL3A1} & 8 & 52,1 & 1 & Solo cuello de botella \tabularnewline
+		\textit{TGFBR2} & 11 & 51,4 & 2 & Hub y cuello de botella \tabularnewline
+		\textit{ACTA2} & 5 & 50,9 & 3 & Solo cuello de botella \tabularnewline
+		\textit{FBN1} & 10 & 50,0 & 1 & Hub y cuello de botella \tabularnewline
+		\textit{TGFBR1} & 11 & 34,2 & 2 & Hub y cuello de botella \tabularnewline
+		\textit{ELN} & 8 & 34,0 & 1 & Solo cuello de botella \tabularnewline
+		\textit{SMAD4} & 9 & 33,4 & 2 & Solo hub \tabularnewline
+		\textit{TGFB3} & 9 & 8,4 & 2 & Solo hub \tabularnewline
+		\textit{TGFB2} & 9 & 8,0 & 2 & Solo hub \tabularnewline
+		\hline
+	\end{tabular}
+\end{table}
+
+\begin{figure}[h!]
+	\centering
+	\includegraphics[page=2,width=0.75\textwidth]{../results/ampliaciones/A3_ataque_hubs/A3_ataque_hubs.pdf}
+	\caption{Grado (eje horizontal) e intermediación (eje vertical) de cada gen; cada punto es un gen. En rosa, los que son a la vez hub y cuello de botella; en rojo, solo hub; en azul, solo cuello de botella, y en gris, ninguno. Las líneas discontinuas marcan los cortes del 20 \% más alto de cada medida. Fuente: \texttt{results/ampliaciones/A3\_ataque\_hubs/A3\_ataque\_hubs.pdf}.}
+	\label{fig:a3hubs}
+\end{figure}
+
+\begin{table}[h!]
+	\footnotesize
+	\setlength{\tabcolsep}{4pt}
+	\renewcommand{\arraystretch}{1.25}
+	\caption{Ataque dirigido frente a fallo al azar. Con 6 genes quitados (el 20 \%): tamaño de la componente mayor y número de componentes, y genes que hay que quitar para dejar la componente mayor en la mitad o menos. En el fallo al azar, media de 1000 órdenes. Fuente: \texttt{results/ampliaciones/A3\_ataque\_hubs/A3\_resumen.tsv}.}
+	\label{tab:a3ataque}
+	\begin{tabular}{lccccc}
+		\hline
+		Estrategia & Componente mayor & Componentes & $p$ & Genes para la mitad & $p$ \tabularnewline
+		\hline
+		Ataque por grado & 17 & 4 & 0,061 & 7 & 0,005 \tabularnewline
+		Ataque por intermediación & 18 & 4 & 0,17 & 7 & 0,005 \tabularnewline
+		Fallo al azar (media) & 19,91 & --- & --- & 13 & --- \tabularnewline
+		\hline
+	\end{tabular}
+\end{table}
+
+\begin{figure}[h!]
+	\centering
+	\includegraphics[page=1,width=0.8\textwidth]{../results/ampliaciones/A3_ataque_hubs/A3_ataque_hubs.pdf}
+	\caption{Tamaño de la componente mayor (como fracción de la inicial) al quitar genes de uno en uno según el grado (rojo), la intermediación (azul) y al azar (línea negra, media de 1000 órdenes, banda gris, el 95 \% de los órdenes). La línea discontinua marca el 20 \% de los genes. Fuente: \texttt{results/ampliaciones/A3\_ataque\_hubs/A3\_ataque\_hubs.pdf}.}
+	\label{fig:a3curva}
+\end{figure}
+
 % Ampliaciones A6, A8 y A9 (Nico). Lo de Aitana (Figura 3, A1, A3, A4, A5, A7 y A10) va antes de este bloque, en el orden en que se cita
 
 \begin{table}[h!]
