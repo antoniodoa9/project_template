@@ -178,12 +178,12 @@ dibujar(azar_nmi, real_nmi, "Fenotipos frente a STRING", "NMI")
 par(mfrow = c(1, 1), pty = "s", mar = c(5, 5, 1, 7))
 orden <- V(g)$name[order(modulo, V(g)$name)]
 # Escala de un solo color, de blanco (Jaccard 0) a azul oscuro (Jaccard alto)
-image(J[orden, orden][, rev(seq_along(orden))], axes = FALSE, col = colorRampPalette(c("white", "#0072B2"))(30))
+image(J[orden, orden][, rev(seq_along(orden))], axes = FALSE, zlim = c(0, 1), col = colorRampPalette(c("white", "#0072B2"))(30))
 axis(1, at = seq(0, 1, length.out = length(orden)), labels = orden, las = 2, cex.axis = 0.6)
 axis(2, at = seq(0, 1, length.out = length(orden)), labels = rev(orden), las = 2, cex.axis = 0.6)
 # Escala de color a la derecha, fuera de la matriz
 legend("right", inset = c(-0.2, 0), xpd = TRUE, bty = "n", title = "Jaccard",
-       fill = colorRampPalette(c("white", "#0072B2"))(30)[c(1, 10, 20, 30)], legend = round(seq(min(J), max(J), length.out = 4), 2))
+       fill = colorRampPalette(c("white", "#0072B2"))(30)[c(1, 10, 20, 30)], legend = round(seq(0, 1, length.out = 4), 2))
 invisible(dev.off())
 
 cat("HPO", version_hpo, ":", length(gf), "genes,", sum(V(b)$type), "fenotipos,", ecount(b), "aristas gen-fenotipo (quitadas",
