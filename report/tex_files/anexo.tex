@@ -146,6 +146,37 @@
 	\end{tabular}
 \end{table}
 
+\begin{table}[h!]
+	\footnotesize
+	\setlength{\tabcolsep}{4pt}
+	\renewcommand{\arraystretch}{1.25}
+	\caption{Enriquecimiento de la lista completa en las tres ontologías de Gene Ontology, antes y después de quitar los términos redundantes con \texttt{simplify}, y término más significativo de cada una. Fuente: \texttt{results/ampliaciones/A5\_enriquecimiento/A5\_resumen.tsv} y \texttt{GO\_*\_simplificado.csv}.}
+	\label{tab:a5}
+	\begin{tabular}{lcclcc}
+		\hline
+		Ontología & Términos & Tras \texttt{simplify} & Término más significativo & Genes & $p$ ajustado \tabularnewline
+		\hline
+		BP & 410 & 110 & \textit{extracellular matrix assembly} & 12/40 & $3{,}0\times10^{-17}$ \tabularnewline
+		MF & 22 & 12 & \textit{TGF-beta receptor binding} & 9/41 & $6{,}7\times10^{-15}$ \tabularnewline
+		CC & 15 & 10 & \textit{elastic fiber} & 8/41 & $1{,}4\times10^{-9}$ \tabularnewline
+		\hline
+	\end{tabular}
+\end{table}
+
+\begin{figure}[h!]
+	\centering
+	\includegraphics[page=4,width=0.9\textwidth]{../results/ampliaciones/A5_enriquecimiento/A5_enriquecimiento.pdf}
+	\caption{Red de genes y términos (\texttt{cnetplot}) de los cinco primeros procesos biológicos tras quitar los términos redundantes: cada gen se une a los términos en los que está anotado, y el tamaño de cada término indica cuántos genes de la lista tiene. Fuente: \texttt{results/ampliaciones/A5\_enriquecimiento/A5\_enriquecimiento.pdf}.}
+	\label{fig:a5cnet}
+\end{figure}
+
+\begin{figure}[h!]
+	\centering
+	\includegraphics[page=2,width=0.85\textwidth]{../results/ampliaciones/A5_enriquecimiento/A5_enriquecimiento.pdf}
+	\caption{Diez términos más significativos de funciones moleculares tras quitar los términos redundantes. El eje horizontal es la fracción de genes anotados en cada término (\textit{GeneRatio}); el tamaño del punto, el número de genes, y el color, el $p$ ajustado. Fuente: \texttt{results/ampliaciones/A5\_enriquecimiento/A5\_enriquecimiento.pdf} (los de componentes celulares están en la página 3 del mismo archivo).}
+	\label{fig:a5dot}
+\end{figure}
+
 % Ampliaciones A6, A8 y A9 (Nico). Lo de Aitana (Figura 3, A1, A3, A4, A5, A7 y A10) va antes de este bloque, en el orden en que se cita
 
 \begin{table}[h!]

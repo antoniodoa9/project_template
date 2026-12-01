@@ -101,40 +101,7 @@ Para estudiar la robustez de la red, se clasificaron los genes según su grado y
 Para comprobar si los módulos dependen del algoritmo, se compararon siete algoritmos de clustering con Louvain (Tabla~\ref{tab:a4}; archivo \texttt{A4\_resumen.tsv} de \texttt{results/ampliaciones/A4\_clusterings/}). Con el umbral 700, Leiden, \textit{fast greedy} e \textit{infomap} dieron los mismos seis módulos que Louvain (NMI de 1), y \textit{walktrap}, \textit{edge betweenness} y \textit{label propagation}, particiones parecidas (NMI entre 0,83 y 0,95). Louvain con \texttt{resolution} de 0,5 y 1,5 dio 4 y 7 módulos (Tabla~\ref{tab:a4res}). Con el umbral 800, los siete algoritmos dieron seis módulos y la misma modularidad (0,473), mientras que con 400 \textit{infomap} y \textit{label propagation} dieron solo dos módulos (modularidad de 0,027; Tabla~\ref{tab:a4umbral}).
 
 \subsection{Ampliación A5: enriquecimiento funcional ampliado}
-Con el fondo de HPO, la lista completa dio 410 términos de procesos biológicos (BP), 22 de funciones moleculares (MF) y 15 de componentes celulares (CC), que tras quitar los términos redundantes quedaron en 110, 12 y 10, respectivamente (Tabla~\ref{tab:a5}; archivo \texttt{A5\_resumen.tsv} de \texttt{results/ampliaciones/A5\_enriquecimiento/}). El análisis de BP usó 40 de los 41 genes, como en el análisis mínimo, y los de MF y CC, los 41.
-
-En BP, los tres primeros términos tras la simplificación fueron \textit{extracellular matrix assembly} (12 de 40 genes; $p$ ajustado $3{,}0\times10^{-17}$), \textit{circulatory system development} (25 de 40; $3{,}9\times10^{-14}$) y \textit{transforming growth factor beta receptor signaling pathway} (14 de 40; $3{,}0\times10^{-13}$) (Figura~\ref{fig:a5cnet}). Otros términos destacados en el análisis mínimo, como \textit{extracellular matrix organization}, \textit{extracellular structure organization} o \textit{heart valve morphogenesis}, se eliminaron por ser redundantes con alguno de los términos conservados. En MF, el término más significativo fue \textit{transforming growth factor beta receptor binding} (9 de 41; $6{,}7\times10^{-15}$), que incluyó nueve de los diez genes del módulo 2 (todos menos \textit{SMAD4}), seguido de \textit{SMAD binding} (8 de 41; $1{,}6\times10^{-7}$), \textit{transforming growth factor beta binding} (5 de 41; $3{,}8\times10^{-6}$) y \textit{extracellular matrix structural constituent} (8 de 41; $3{,}9\times10^{-5}$) (Figura~\ref{fig:a5dot}). En CC, los primeros términos fueron \textit{elastic fiber} (8 de 41; $1{,}4\times10^{-9}$), \textit{solid phase of interstitial matrix} (9 de 41; $1{,}4\times10^{-9}$), \textit{non-collagenous component of interstitial matrix} (8 de 41; $1{,}4\times10^{-9}$) e \textit{interstitial matrix} (9 de 41; $6{,}2\times10^{-9}$). El término \textit{elastic fiber} incluyó siete de los diez genes del módulo 1 (\textit{BGN}, \textit{EFEMP2}, \textit{ELN}, \textit{EMILIN1}, \textit{FBN1}, \textit{LOX} y \textit{MFAP5}) y \textit{THSD4}, uno de los genes aislados de la red.
-
-\begin{table}[h!]
-	\footnotesize
-	\setlength{\tabcolsep}{4pt}
-	\renewcommand{\arraystretch}{1.25}
-	\caption{Enriquecimiento de la lista completa en las tres ontologías de Gene Ontology, antes y después de quitar los términos redundantes con \texttt{simplify}, y término más significativo de cada una. Fuente: \texttt{results/ampliaciones/A5\_enriquecimiento/A5\_resumen.tsv} y \texttt{GO\_*\_simplificado.csv}.}
-	\label{tab:a5}
-	\begin{tabular}{lcclcc}
-		\hline
-		Ontología & Términos & Tras \texttt{simplify} & Término más significativo & Genes & $p$ ajustado \tabularnewline
-		\hline
-		BP & 410 & 110 & \textit{extracellular matrix assembly} & 12/40 & $3{,}0\times10^{-17}$ \tabularnewline
-		MF & 22 & 12 & \textit{TGF-beta receptor binding} & 9/41 & $6{,}7\times10^{-15}$ \tabularnewline
-		CC & 15 & 10 & \textit{elastic fiber} & 8/41 & $1{,}4\times10^{-9}$ \tabularnewline
-		\hline
-	\end{tabular}
-\end{table}
-
-\begin{figure}[h!]
-	\centering
-	\includegraphics[page=4,width=0.9\textwidth]{../results/ampliaciones/A5_enriquecimiento/A5_enriquecimiento.pdf}
-	\caption{Red de genes y términos (\texttt{cnetplot}) de los cinco primeros procesos biológicos tras quitar los términos redundantes: cada gen se une a los términos en los que está anotado, y el tamaño de cada término indica cuántos genes de la lista tiene. Fuente: \texttt{results/ampliaciones/A5\_enriquecimiento/A5\_enriquecimiento.pdf}.}
-	\label{fig:a5cnet}
-\end{figure}
-
-\begin{figure}[h!]
-	\centering
-	\includegraphics[page=2,width=0.85\textwidth]{../results/ampliaciones/A5_enriquecimiento/A5_enriquecimiento.pdf}
-	\caption{Diez términos más significativos de funciones moleculares tras quitar los términos redundantes. El eje horizontal es la fracción de genes anotados en cada término (\textit{GeneRatio}); el tamaño del punto, el número de genes, y el color, el $p$ ajustado. Fuente: \texttt{results/ampliaciones/A5\_enriquecimiento/A5\_enriquecimiento.pdf} (los de componentes celulares están en la página 3 del mismo archivo).}
-	\label{fig:a5dot}
-\end{figure}
+Para describir también las funciones moleculares (MF) y los componentes celulares (CC), se repitió el enriquecimiento con las tres ontologías de Gene Ontology y se quitaron los términos redundantes (Tabla~\ref{tab:a5}; archivo \texttt{A5\_resumen.tsv} de \texttt{results/ampliaciones/A5\_enriquecimiento/}). Tras la simplificación quedaron 110 términos de procesos biológicos, 12 de MF y 10 de CC (Figura~\ref{fig:a5cnet}). El primer término de MF fue \textit{transforming growth factor beta receptor binding} (9 de 41 genes, $p$ ajustado $6{,}7\times10^{-15}$), con nueve de los diez genes del módulo 2, y el de CC, \textit{elastic fiber} (8 de 41, $1{,}4\times10^{-9}$), con siete genes del módulo 1 y \textit{THSD4}, uno de los genes aislados (Figura~\ref{fig:a5dot}).
 
 \subsection{Ampliación A6: genes candidatos con random walk con reinicio}
 Para comprobar si el random walk con reinicio (RWR) recupera los genes de la enfermedad, se escondieron las semillas y se midió el AUC con el que el paseo las volvía a encontrar, con los umbrales 500, 700 y 900 de STRING. La subred de las semillas y sus vecinos directos tuvo 1193 genes con el umbral 700, y entre 640 y 2478 con los otros dos (Tabla~\ref{tab:a6}). Con el umbral 700, el AUC medio fue de 0,686 con \textit{leave-one-out} y de 0,708 con \textit{5-fold} (Figura~\ref{fig:a6roc}); fue mayor con el umbral 500 y menor con el 900. Ninguno de los 100 conjuntos de genes al azar con la misma distribución de grado alcanzó el AUC de las semillas (media 0,592; $p$ empírico 0,0099; Figura~\ref{fig:a6azar}). \textit{TGFB1} estuvo entre los cinco primeros candidatos con los tres umbrales (Tabla~\ref{tab:a6cand}), y \textit{COL1A1}, \textit{DCN}, \textit{FN1} y \textit{TGFB1}, entre los 20 primeros con los tres (archivo \texttt{A6\_candidatos.tsv}).
