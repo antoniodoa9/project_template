@@ -7,7 +7,7 @@ La red de interacción de STRING (versión 12.5, umbral 700) de los genes asocia
 	\renewcommand{\arraystretch}{1.25}
 	\caption{Propiedades de la red de interacción de los genes asociados a HP:0002647 (STRING 12.5, umbral 700). Fuente: \texttt{results/minimo/tablas/topologia\_resumen.tsv}.}
 	\label{tab:red}
-	\begin{tabular}{lrp{6.3cm}}
+	\begin{tabular}{lrp{5.8cm}}
 		\hline
 		Propiedad & Valor & Interpretación \tabularnewline
 		\hline
@@ -37,7 +37,7 @@ Para identificar grupos de genes muy conectados entre sí, se aplicó el algorit
 	\renewcommand{\arraystretch}{1.25}
 	\caption{Composición de los módulos de Louvain. Fuente: \texttt{results/minimo/tablas/clusters.tsv}.}
 	\label{tab:modulos}
-	\begin{tabular}{lrp{6.3cm}}
+	\begin{tabular}{lrp{5.8cm}}
 		\hline
 		Módulo & Genes & Composición \tabularnewline
 		\hline
@@ -89,7 +89,7 @@ Para comprobar si la organización en módulos es mayor de lo que daría el azar
 
 \begin{figure}[h!]
 	\centering
-	\includegraphics[page=1,width=\textwidth]{../results/ampliaciones/A2_redes_aleatorias/A2_redes_aleatorias.pdf}
+	\includegraphics[page=1,width=0.96\textwidth]{../results/ampliaciones/A2_redes_aleatorias/A2_redes_aleatorias.pdf}
 	\caption{Modularidad de Louvain en 1000 redes aleatorias de cada modelo (histogramas azules; a la izquierda, Erd\H{o}s--R\'enyi, y a la derecha, con el grado conservado) y en la red real (línea roja). La leyenda da el valor de la red real. Fuente: \texttt{results/ampliaciones/A2\_redes\_aleatorias/A2\_redes\_aleatorias.pdf}.}
 	\label{fig:a2}
 \end{figure}
@@ -135,7 +135,7 @@ Para comprobar si los genes que interaccionan comparten fenotipos, se comparó s
 
 \begin{figure}[h!]
 	\centering
-	\includegraphics[page=1,width=\textwidth]{../results/ampliaciones/A7_red_bipartita/A7_red_bipartita.pdf}
+	\includegraphics[page=1,width=0.96\textwidth]{../results/ampliaciones/A7_red_bipartita/A7_red_bipartita.pdf}
 	\caption{Parecido de los fenotipos de los genes de la red frente al azar (ampliación A7): índice de Jaccard medio de los pares de genes que interaccionan en STRING (izquierda) y de los pares del mismo módulo de Louvain (centro), y NMI entre los módulos de la red de fenotipos y los de STRING (derecha). Cada histograma (azul) muestra los valores en 1000 permutaciones de los nombres de los genes sobre la misma red y los mismos módulos; la línea roja marca el valor de la red real, que aparece en la leyenda junto con el valor $p$ empírico. Fuente: \texttt{results/ampliaciones/A7\_red\_bipartita/A7\_red\_bipartita.pdf}.}
 	\label{fig:a7}
 \end{figure}
