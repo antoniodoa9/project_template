@@ -6,6 +6,12 @@ Se parte del término de la Human Phenotype Ontology **HP:0002647, *Aortic disse
 
 Todo el análisis es reproducible con dos órdenes (`setup.sh` y `launch.sh`), o con Docker (`docker build` y `docker run`). Los resultados no se guardan en el repositorio: se generan cada vez en `results/`.
 
+## Contexto biológico
+
+![Disección aórtica y genes de la enfermedad aórtica torácica hereditaria](report/figuras/introduccion.png)
+
+(A) En la disección aórtica, la sangre entra por un desgarro de la íntima y abre una luz falsa; según la clasificación de Stanford, el tipo A afecta a la aorta ascendente y el tipo B solo a la descendente. (B) La luz falsa se abre dentro de la media, entre las láminas elásticas y las células de músculo liso. (C) Los genes con evidencia definitiva o fuerte de enfermedad aórtica torácica hereditaria alteran tres procesos: matriz extracelular (naranja), contracción del músculo liso (verde) y señalización de TGF-β (azul). Es la Figura 1 del informe, basada en la bibliografía (no en nuestros resultados).
+
 ## Flujo de trabajo
 
 ![Flujo de trabajo del proyecto](report/figuras/flujo_trabajo.png)
