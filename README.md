@@ -2,7 +2,9 @@
 
 Proyecto de la asignatura Biología de Sistemas (Universidad de Málaga, curso 2026/27).
 
-Se parte del término de la Human Phenotype Ontology **HP:0002647, *Aortic dissection***, se obtienen los genes asociados a él, se construye su red de interacciones de proteínas con STRING y se analiza esa red: propiedades topológicas, detección de módulos y enriquecimiento funcional.
+Se parte del término de la Human Phenotype Ontology **HP:0002647, *Aortic dissection***, se obtienen los genes asociados a él, se construye su red de interacciones de proteínas con STRING y se analiza esa red: propiedades topológicas, detección de módulos y enriquecimiento funcional. Además, diez ampliaciones (A1 a A10) comprueban la solidez de esos resultados (otros umbrales de STRING, redes al azar, ataque a los hubs, otros algoritmos de clustering y las tres ontologías de GO), proponen y validan genes candidatos nuevos (random walk con reinicio y embedding), relacionan los genes por sus fenotipos, buscan fármacos que actúan sobre ellos y separan los genes según la evidencia de su relación con el término.
+
+El informe completo, con métodos, resultados y discusión, está en [`report/report.pdf`](report/report.pdf).
 
 Todo el análisis es reproducible con dos órdenes (`setup.sh` y `launch.sh`), o con Docker (`docker build` y `docker run`). Los resultados no se guardan en el repositorio: se generan cada vez en `results/`.
 
@@ -40,6 +42,7 @@ project_template/
     report.pdf            informe compilado
     tex_files/            un archivo .tex por apartado
     bibliography.bib      bibliografía
+    figuras/              figuras esquemáticas del informe (PDF) y sus versiones PNG para este README
   results/                lo crea launch.sh (no se sube)
   software/               lo crea setup.sh (no se sube)
 ```
@@ -260,9 +263,11 @@ Rscript minimo/02_red.R --help
 
 | Persona | GitHub | Parte del trabajo |
 |---|---|---|
-| Antonio Sánchez Doña (coordinador) | [@antoniodoa9](https://github.com/antoniodoa9) | Código: instalación y ejecución (también con Docker), genes, red y topología, y sus ampliaciones |
-| Nicolás Sánchez Alonso | [@NicoSA03](https://github.com/NicoSA03) | Código: clustering y enriquecimiento, y sus ampliaciones. Informe: Material y métodos y Resultados de A6, A8 y A9 |
-| Eva Lucía López Porras | [@evalu5](https://github.com/evalu5) | Informe: Introducción y Discusión |
-| Aitana Nieto Reus | [@aitananietoreus](https://github.com/aitananietoreus) | Informe: Material y métodos y Resultados (análisis mínimo y resto de ampliaciones) y Conclusiones |
+| Antonio Sánchez Doña (coordinador) | [@antoniodoa9](https://github.com/antoniodoa9) | Coordinación del grupo. Código: genes, red y topología (`01` a `03`) y ampliaciones A1, A2, A3, A7 y A10; `setup.sh`, `launch.sh`, `Dockerfile` y este README. Informe: figuras esquemáticas, ecuaciones de la intermediación y de la NMI, Resumen y compilación |
+| Nicolás Sánchez Alonso | [@NicoSA03](https://github.com/NicoSA03) | Código: módulos y enriquecimiento (`04` y `05`) y ampliaciones A4, A5, A6, A8 y A9. Informe: Material y métodos y Resultados de A6, A8 y A9 |
+| Eva Lucía López Porras | [@evalu5](https://github.com/evalu5) | Informe: Introducción, Objetivos y Discusión |
+| Aitana Nieto Reus | [@aitananietoreus](https://github.com/aitananietoreus) | Informe: Material y métodos y Resultados del análisis mínimo y de las ampliaciones A1 a A5, A7 y A10, material suplementario y Conclusiones |
+
+Todos revisamos el informe. Las cuatro figuras esquemáticas (introducción, flujo de trabajo, conceptos de red y modelo integrador, en `report/figuras/`), que no salen de los resultados, se dibujaron con la herramienta [schematic-figure](https://lgwrightlab.github.io/schematic-figure/) a partir de un contenido redactado y comprobado por nosotros, como se indica en el informe.
 
 Repositorio creado a partir de la plantilla [seoanezonjic/project_template](https://github.com/seoanezonjic/project_template).
