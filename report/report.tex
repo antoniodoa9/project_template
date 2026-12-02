@@ -40,6 +40,11 @@
 \makeatother
 % Enlaces clicables en las referencias a figuras, tablas, ecuaciones y citas
 \usepackage{hyperref}
+% bmcart + hyperref: sin report.aux (primera compilación) la plantilla no sabe aún cuántas
+% direcciones hay y entra en un bucle; se le dice de antemano (luego lo confirma el .aux)
+\makeatletter
+\@namedef{num@address}{1}
+\makeatother
 
 \setattribute{authorand}{sep}{~y }
 \begin{document}
@@ -145,7 +150,7 @@
 			El código, con las instrucciones para reproducir todos los resultados, está disponible en \texttt{https://github.com/antoniodoa9/project\_template}.
 		
 		\section*{Contribución de los autores}
-			A.S.D.: coordinación del grupo; código de obtención de los genes, construcción de la red y topología (\texttt{01} a \texttt{03}) y de las ampliaciones A1, A2, A3, A7 y A10; \texttt{setup.sh}, \texttt{launch.sh}, \texttt{Dockerfile} y README; figuras de introducción y del flujo de trabajo, ecuaciones de la intermediación y de la NMI, Resumen y compilación del informe. N.S.A.: código de detección de módulos y enriquecimiento (\texttt{04} y \texttt{05}) y de las ampliaciones A4, A5, A6, A8 y A9; Métodos y Resultados de A6, A8 y A9. A.N.R.: Métodos y Resultados del análisis mínimo y de las ampliaciones A1 a A5, A7 y A10, material suplementario y Conclusiones. E.L.L.P.: Introducción, Objetivos y Discusión. Todos los autores revisaron el informe.
+			A.S.D.: coordinación del grupo; código de obtención de los genes, construcción de la red y topología (\texttt{01} a \texttt{03}) y de las ampliaciones A1, A2, A3, A7 y A10; \texttt{setup.sh}, \texttt{launch.sh}, \texttt{Dockerfile} y README; figuras esquemáticas (introducción, flujo de trabajo, conceptos de red y modelo integrador), ecuaciones de la intermediación y de la NMI, Resumen y compilación del informe. N.S.A.: código de detección de módulos y enriquecimiento (\texttt{04} y \texttt{05}) y de las ampliaciones A4, A5, A6, A8 y A9; Métodos y Resultados de A6, A8 y A9. A.N.R.: Métodos y Resultados del análisis mínimo y de las ampliaciones A1 a A5, A7 y A10, material suplementario y Conclusiones. E.L.L.P.: Introducción, Objetivos y Discusión. Todos los autores revisaron el informe.
 		
 		
 		%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
