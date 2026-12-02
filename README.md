@@ -10,7 +10,7 @@ Todo el análisis es reproducible con dos órdenes (`setup.sh` y `launch.sh`), o
 
 ![Flujo de trabajo del proyecto](report/figuras/flujo_trabajo.png)
 
-Arriba, el análisis mínimo (scripts `01` a `05`): genes del término en la API de HPO, red de STRING 12.5 con STRINGdb, topología con igraph, módulos con Louvain y enriquecimiento GO con clusterProfiler. Abajo, las ampliaciones A1 a A10, agrupadas por la pregunta que responden; las flechas discontinuas indican de qué paso toman sus datos. Es la Figura 1 del informe (`report/report.pdf`), donde su pie la explica entera.
+Arriba, el análisis mínimo (scripts `01` a `05`): genes del término en la API de HPO, red de STRING 12.5 con STRINGdb, topología con igraph, módulos con Louvain y enriquecimiento GO con clusterProfiler. Abajo, las ampliaciones A1 a A10, agrupadas por la pregunta que responden; las flechas discontinuas indican de qué paso toman sus datos. Es la Figura 2 del informe (`report/report.pdf`), donde su pie la explica entera.
 
 El trabajo tiene dos partes, separadas en carpetas distintas:
 
